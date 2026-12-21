@@ -1,0 +1,634 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nadiah. — Project Archive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pixel-cobalt': '#1D6CF6',
+        'pixel-mint': '#16A36E',
+        'pixel-magenta': '#D96CB3',
+        'pixel-lavender': '#8B5CF6',
+        'ink-black': '#0A0A0A',
+        'light-primary': '#0054CC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D6CF6',
+        'light-on-primary-container': '#FFFCFF',
+        'light-secondary': '#006C47',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7DF7BA',
+        'light-on-secondary-container': '#00714A',
+        'light-tertiary': '#98367A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D96CB3',
+        'light-on-tertiary-container': '#191B23',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D8D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#ECEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DEE2F4',
+        'light-on-surface-variant': '#424655',
+        'light-outline': '#0A0A0A',
+        'light-outline-variant': '#C2C6D7',
+        'light-inverse-surface': '#191B23',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#B2C5FF',
+        'dark-primary': '#B2C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D6CF6',
+        'dark-on-primary-container': '#FFFCFF',
+        'dark-secondary': '#62DDA2',
+        'dark-on-secondary': '#003823',
+        'dark-secondary-container': '#1AA56F',
+        'dark-on-secondary-container': '#002515',
+        'dark-tertiary': '#FFAEDE',
+        'dark-on-tertiary': '#60004A',
+        'dark-tertiary-container': '#B64F94',
+        'dark-on-tertiary-container': '#FFFCFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#363942',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#424655',
+        'dark-on-surface-variant': '#C2C6D7',
+        'dark-outline': '#8C90A1',
+        'dark-outline-variant': '#424655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#191B23',
+        'dark-inverse-primary': '#0056D1',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'pixel': ['"Silkscreen"', 'sans-serif'],
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'pixel-xl': ['64px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '700' }],
+        'pixel-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'pixel-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .pixel-stripe {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #1D6CF6 0 48px,
+        #16A36E 48px 96px,
+        #D96CB3 96px 144px,
+        #8B5CF6 144px 192px,
+        #191B23 192px 240px
+      );
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top App Shell -->
+    <header class="border-b border-light-outline bg-light-surface sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../portfolio-home/PortfolioHome.html" class="font-pixel text-pixel-md text-light-on-surface tracking-tight hover:text-light-primary transition-colors duration-state-change">
+          Nadiah.
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="../portfolio-home/PortfolioHome.html" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            (Home)
+          </a>
+          <a href="../project-archive/ProjectArchive.html" aria-current="page" class="font-mono text-mono-md text-light-on-surface underline underline-offset-4 decoration-2">
+            (Projects)
+          </a>
+          <a href="../about-resume/AboutResume.html" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            (Resume)
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="motion-toggle" type="button" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface px-gutter-sm py-gutter-xs border border-light-outline-variant rounded-none transition-colors duration-state-change">
+            (Motion: on)
+          </button>
+          <!-- COMPONENT: button-primary -->
+          <button id="contact-cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline px-gutter-lg py-gutter-sm rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:translate-y-px">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Copy Email</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-section">
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-lg border-b border-light-outline pb-gutter-lg mb-gutter-xl">
+        <div>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">INTERACTIVE REPOSITORY</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface mt-gutter-xs">
+            Project Archive
+          </h1>
+        </div>
+        <div class="font-pixel text-pixel-xl-mobile md:text-pixel-xl text-light-on-surface tabular-nums">
+          06
+        </div>
+      </div>
+
+      <!-- Filter & View Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-xl">
+        <!-- Track Filter Tabs -->
+        <div role="tablist" aria-label="Filter projects by discipline" class="inline-flex flex-wrap border border-light-outline rounded-none">
+          <button role="tab" data-track-filter="all" aria-selected="true" class="archive-tab px-gutter-md py-gutter-sm bg-light-inverse-surface text-light-inverse-on-surface border-r border-light-outline font-label text-label-lg">
+            All (6)
+          </button>
+          <button role="tab" data-track-filter="ai" aria-selected="false" class="archive-tab px-gutter-md py-gutter-sm bg-light-surface text-light-on-surface border-r border-light-outline font-label text-label-lg hover:bg-light-surface-container-low">
+            AI &amp; ML
+          </button>
+          <button role="tab" data-track-filter="data" aria-selected="false" class="archive-tab px-gutter-md py-gutter-sm bg-light-surface text-light-on-surface border-r border-light-outline font-label text-label-lg hover:bg-light-surface-container-low">
+            MIS &amp; Data
+          </button>
+          <button role="tab" data-track-filter="web" aria-selected="false" class="archive-tab px-gutter-md py-gutter-sm bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+            Web &amp; XR
+          </button>
+        </div>
+
+        <!-- View Mode Toggle (tabs-with-icon) -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+          <div role="tablist" aria-label="Archive view mode" class="inline-flex border border-light-outline rounded-none">
+            <button role="tab" id="view-index-btn" aria-selected="true" tabindex="0" class="inline-flex items-center gap-2 px-gutter-md py-gutter-sm bg-light-inverse-surface text-light-inverse-on-surface border-r border-light-outline font-label text-label-lg">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">table_rows</span>
+              <span data-design-text-token="label-lg">Index</span>
+            </button>
+            <button role="tab" id="view-cards-btn" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-2 px-gutter-md py-gutter-sm bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">grid_view</span>
+              <span data-design-text-token="label-lg">Cards</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Split: Project List/Grid (8-col) + Interactive Build Inspector (4-col) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left 8-col: Index / Cards Container -->
+        <div class="lg:col-span-8">
+          <!-- Index View -->
+          <div id="archive-index-view" class="border border-light-outline divide-y divide-light-outline">
+            <button type="button" data-track="ai" data-name="ProveIt" data-role="AI &amp; Full-Stack · Solo Developer" data-summary="Automated academic assessment and viva coaching platform powered by FastAPI, local NLP rubric scoring, Scikit-learn, and SQLAlchemy." data-metrics="Gold Award (Hari Inovasi Kebangsaan @ Melaka 2026) · ICDSM-2026 paper" data-cmd="$ uvicorn proveit.main:app --port 8000" data-out="[READY] Rubric NLP + Viva Coach API · Gold Award 2026" class="archive-item is-selected w-full text-left p-gutter-lg bg-light-tertiary-container text-light-on-tertiary-container grid grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change">
+              <span class="col-span-2 font-mono text-mono-md tabular-nums">01</span>
+              <div class="col-span-7">
+                <div class="font-headline text-headline-md">ProveIt</div>
+                <div class="font-mono text-label-sm">Python · FastAPI · NLP · Scikit-learn · SQLAlchemy</div>
+              </div>
+              <div class="col-span-3 flex justify-end">
+                <span class="bg-light-tertiary text-light-on-tertiary px-gutter-sm py-gutter-xs font-mono text-label-sm">AI &amp; ML</span>
+              </div>
+            </button>
+
+            <button type="button" data-track="web" data-name="COSMOS 10" data-role="Interactive Web &amp; Graphics · Team Build" data-summary="Interactive 3D lunar mission simulator built with vanilla JavaScript (ES6), HTML5 Canvas, CSS3 3D transforms, and SVG telemetry." data-metrics="Bronze Award · NASA Space Apps Challenge 2026" data-cmd="$ open cosmos10/index.html --renderer=canvas" data-out="[OK] Lunar mission simulator active · NASA Space Apps Bronze" class="archive-item w-full text-left p-gutter-lg bg-light-surface text-light-on-surface hover:bg-light-surface-container-low grid grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change">
+              <span class="col-span-2 font-mono text-mono-md tabular-nums">02</span>
+              <div class="col-span-7">
+                <div class="font-headline text-headline-md">COSMOS 10</div>
+                <div class="font-mono text-label-sm text-light-on-surface-variant">JavaScript (ES6) · HTML5 Canvas · CSS3 3D · SVG</div>
+              </div>
+              <div class="col-span-3 flex justify-end">
+                <span class="bg-light-secondary text-light-on-secondary px-gutter-sm py-gutter-xs font-mono text-label-sm">Web Dev</span>
+              </div>
+            </button>
+
+            <button type="button" data-track="ai" data-name="SmartCradle AI" data-role="Edge AIoT · UTeM Workshop 2" data-summary="Edge AIoT infant monitoring prototype running MobileNetV2 and OpenCV on Raspberry Pi for cry detection and automated Telegram alerts." data-metrics="UTeM Workshop 2 Exhibition · Edge Raspberry Pi deployment" data-cmd="$ python3 cradle_monitor.py --edge-pi" data-out="[ACTIVE] MobileNetV2 + OpenCV stream · Telegram alerts armed" class="archive-item w-full text-left p-gutter-lg bg-light-surface text-light-on-surface hover:bg-light-surface-container-low grid grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change">
+              <span class="col-span-2 font-mono text-mono-md tabular-nums">03</span>
+              <div class="col-span-7">
+                <div class="font-headline text-headline-md">SmartCradle AI</div>
+                <div class="font-mono text-label-sm text-light-on-surface-variant">Python · Raspberry Pi · MobileNetV2 · OpenCV</div>
+              </div>
+              <div class="col-span-3 flex justify-end">
+                <span class="bg-light-tertiary text-light-on-tertiary px-gutter-sm py-gutter-xs font-mono text-label-sm">AIoT</span>
+              </div>
+            </button>
+
+            <button type="button" data-track="web" data-name="WEB &#39;26 Cultural Web App" data-role="Frontend &amp; Game Design · Hackathon" data-summary="Malaysian heritage web application featuring three interactive cultural mini-games, built and deployed for BPN UK &amp; Eire WEB &#39;26." data-metrics="BPN UK &amp; Eire WEB &#39;26 Hackathon · 3 heritage mini-games" data-cmd="$ vercel --prod" data-out="[LIVE] 3 Malaysian heritage mini-games deployed on Vercel" class="archive-item w-full text-left p-gutter-lg bg-light-surface text-light-on-surface hover:bg-light-surface-container-low grid grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change">
+              <span class="col-span-2 font-mono text-mono-md tabular-nums">04</span>
+              <div class="col-span-7">
+                <div class="font-headline text-headline-md">WEB &#39;26 Cultural Web App</div>
+                <div class="font-mono text-label-sm text-light-on-surface-variant">HTML5 · CSS3 · JavaScript · Vercel</div>
+              </div>
+              <div class="col-span-3 flex justify-end">
+                <span class="bg-light-secondary text-light-on-secondary px-gutter-sm py-gutter-xs font-mono text-label-sm">Web Dev</span>
+              </div>
+            </button>
+
+            <button type="button" data-track="web" data-name="HAJJ SIMULATOUR" data-role="3D VR Simulation · Diploma Final Project" data-summary="Interactive 3D virtual reality simulation guiding users through Hajj and Umrah rituals, developed in Unity3D and C# using Agile SDLC." data-metrics="MyIPO Copyright Registered · Silver Award (IEIE 2024)" data-cmd="$ unity-build --scene HajjSimulatour" data-out="[PASS] MyIPO Copyright registered · IEIE 2024 Silver Award" class="archive-item w-full text-left p-gutter-lg bg-light-surface text-light-on-surface hover:bg-light-surface-container-low grid grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change">
+              <span class="col-span-2 font-mono text-mono-md tabular-nums">05</span>
+              <div class="col-span-7">
+                <div class="font-headline text-headline-md">HAJJ SIMULATOUR</div>
+                <div class="font-mono text-label-sm text-light-on-surface-variant">Unity3D · C# · Agile SDLC</div>
+              </div>
+              <div class="col-span-3 flex justify-end">
+                <span class="bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-mono text-label-sm">VR / XR</span>
+              </div>
+            </button>
+
+            <button type="button" data-track="data" data-name="SMK Electronics — MIS IT Support" data-role="MIS Intern · 6-Month Industrial Training" data-summary="Maintained factory IT operations, hardware troubleshooting, and automated internal reporting workflows using Excel and VBA macros." data-metrics="6-month internship · SMK Electronics (Malaysia) Sdn. Bhd." data-cmd="$ excel-vba --run mis_report_macro" data-out="[OK] MIS reporting &amp; IT support workflows verified" class="archive-item w-full text-left p-gutter-lg bg-light-surface text-light-on-surface hover:bg-light-surface-container-low grid grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change">
+              <span class="col-span-2 font-mono text-mono-md tabular-nums">06</span>
+              <div class="col-span-7">
+                <div class="font-headline text-headline-md">SMK Electronics — MIS IT Support</div>
+                <div class="font-mono text-label-sm text-light-on-surface-variant">Excel · VBA · IT Operations · Hardware Support</div>
+              </div>
+              <div class="col-span-3 flex justify-end">
+                <span class="bg-light-surface-container-high text-light-on-surface border border-light-outline px-gutter-sm py-gutter-xs font-mono text-label-sm">MIS &amp; Data</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Cards View (Hidden initially) -->
+          <div id="archive-cards-view" class="hidden grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <article data-track="ai" class="archive-card bg-light-surface border border-light-outline p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="bg-light-tertiary text-light-on-tertiary px-gutter-sm py-gutter-xs font-mono text-label-sm">AI &amp; ML</span>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">01</span>
+                </div>
+                <h3 class="font-headline text-headline-md mb-gutter-xs">ProveIt</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Automated academic assessment &amp; viva coaching platform. Gold Award 2026.</p>
+              </div>
+              <div class="font-mono text-label-sm text-light-on-surface border-t border-light-outline-variant pt-gutter-sm">Python · FastAPI · NLP · Scikit-learn</div>
+            </article>
+
+            <article data-track="web" class="archive-card bg-light-surface border border-light-outline p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="bg-light-secondary text-light-on-secondary px-gutter-sm py-gutter-xs font-mono text-label-sm">Web Dev</span>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">02</span>
+                </div>
+                <h3 class="font-headline text-headline-md mb-gutter-xs">COSMOS 10</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">3D lunar mission simulator. Bronze Award at NASA Space Apps Challenge 2026.</p>
+              </div>
+              <div class="font-mono text-label-sm text-light-on-surface border-t border-light-outline-variant pt-gutter-sm">JavaScript (ES6) · HTML5 Canvas · CSS3 3D</div>
+            </article>
+
+            <article data-track="ai" class="archive-card bg-light-surface border border-light-outline p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="bg-light-tertiary text-light-on-tertiary px-gutter-sm py-gutter-xs font-mono text-label-sm">AIoT</span>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">03</span>
+                </div>
+                <h3 class="font-headline text-headline-md mb-gutter-xs">SmartCradle AI</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Edge Raspberry Pi cry detection &amp; monitoring with Telegram API alerts.</p>
+              </div>
+              <div class="font-mono text-label-sm text-light-on-surface border-t border-light-outline-variant pt-gutter-sm">Python · Raspberry Pi · MobileNetV2 · OpenCV</div>
+            </article>
+
+            <article data-track="web" class="archive-card bg-light-surface border border-light-outline p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="bg-light-secondary text-light-on-secondary px-gutter-sm py-gutter-xs font-mono text-label-sm">Web Dev</span>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">04</span>
+                </div>
+                <h3 class="font-headline text-headline-md mb-gutter-xs">WEB &#39;26 Cultural Web App</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Malaysian heritage web app with 3 cultural mini-games for BPN UK &amp; Eire.</p>
+              </div>
+              <div class="font-mono text-label-sm text-light-on-surface border-t border-light-outline-variant pt-gutter-sm">HTML5 · CSS3 · JavaScript · Vercel</div>
+            </article>
+
+            <article data-track="web" class="archive-card bg-light-surface border border-light-outline p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-mono text-label-sm">VR / XR</span>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">05</span>
+                </div>
+                <h3 class="font-headline text-headline-md mb-gutter-xs">HAJJ SIMULATOUR</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">3D VR simulation with MyIPO Copyright &amp; Silver Award (IEIE 2024).</p>
+              </div>
+              <div class="font-mono text-label-sm text-light-on-surface border-t border-light-outline-variant pt-gutter-sm">Unity3D · C# · Agile SDLC</div>
+            </article>
+
+            <article data-track="data" class="archive-card bg-light-surface border border-light-outline p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="bg-light-surface-container-high text-light-on-surface border border-light-outline px-gutter-sm py-gutter-xs font-mono text-label-sm">MIS &amp; Data</span>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">06</span>
+                </div>
+                <h3 class="font-headline text-headline-md mb-gutter-xs">SMK Electronics — MIS IT Support</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">6-month industrial training in MIS operations, Excel/VBA automation, and IT support.</p>
+              </div>
+              <div class="font-mono text-label-sm text-light-on-surface border-t border-light-outline-variant pt-gutter-sm">Excel · VBA · IT Operations</div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right 4-col: Interactive Build Inspector -->
+        <aside class="lg:col-span-4 border border-light-outline bg-light-surface sticky top-24">
+          <div class="bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm flex items-center justify-between">
+            <span class="font-pixel text-label-sm">INSPECTOR // LIVE</span>
+            <span class="font-mono text-label-sm">README.md</span>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <div id="insp-role" class="font-mono text-label-sm text-light-on-surface-variant mb-gutter-xs">
+                AI &amp; Full-Stack · Solo Developer
+              </div>
+              <h2 id="insp-title" class="font-headline text-headline-lg text-light-on-surface">
+                ProveIt
+              </h2>
+            </div>
+
+            <p id="insp-summary" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Automated academic assessment and viva coaching platform powered by FastAPI, local NLP rubric scoring, Scikit-learn, and SQLAlchemy.
+            </p>
+
+            <div class="border-t border-b border-light-outline-variant py-gutter-sm">
+              <div class="font-mono text-label-sm text-light-on-surface-variant mb-gutter-xs">RECOGNITION &amp; OUTCOME</div>
+              <div id="insp-metrics" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                Gold Award (Hari Inovasi Kebangsaan @ Melaka 2026) · ICDSM-2026 paper
+              </div>
+            </div>
+
+            <!-- Simulated Terminal Output -->
+            <div class="bg-light-inverse-surface text-light-inverse-on-surface p-gutter-md border border-light-outline">
+              <div id="insp-cmd" class="font-mono text-label-sm text-dark-primary mb-gutter-xs">
+                $ uvicorn proveit.main:app --port 8000
+              </div>
+              <div id="insp-out" class="font-mono text-label-sm text-pixel-mint tabular-nums">
+                [READY] Rubric NLP + Viva Coach API · Gold Award 2026
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <button id="run-bench-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary border border-light-outline px-gutter-md py-gutter-sm rounded-none transition-colors duration-state-change hover:bg-light-inverse-surface hover:text-light-inverse-on-surface">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">terminal</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Run Check</span>
+              </button>
+              <a href="../case-study/CaseStudy.html" class="inline-flex items-center justify-center gap-1 bg-light-surface text-light-on-surface border border-light-outline px-gutter-md py-gutter-sm rounded-none font-label text-label-lg hover:bg-light-inverse-surface hover:text-light-inverse-on-surface transition-colors duration-state-change">
+                <span>Case Study →</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Contact Me Stage (Shared 3-Column Dark Footer) -->
+    <footer id="contact" class="bg-light-inverse-surface text-light-inverse-on-surface border-t border-light-outline">
+      <div class="max-w-7xl mx-auto px-page-margin pt-section pb-gutter-xl">
+        <!-- Oversized Pink Pixel Wordmark -->
+        <div class="font-pixel text-pixel-xl-mobile md:text-pixel-xl text-dark-tertiary tracking-wider mb-gutter-xl select-none">
+          Nadiah.
+        </div>
+
+        <!-- 3-Column One-Click Contact Grid (Email, LinkedIn, GitHub ONLY) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xl pb-section border-b border-dark-outline-variant">
+          <!-- Column 1: One-Click Email -->
+          <div>
+            <div class="font-mono text-label-sm text-dark-tertiary mb-gutter-sm">(Email)</div>
+            <a href="mailto:nadiahhusnahasim@gmail.com" class="block font-title text-title-md text-light-inverse-on-surface hover:text-dark-tertiary transition-colors duration-state-change mb-gutter-xs break-all">
+              nadiahhusnahasim@gmail.com
+            </a>
+            <button id="footer-copy-email" type="button" class="inline-flex items-center gap-1 font-mono text-label-sm text-dark-primary hover:underline">
+              <span>One-click copy →</span>
+            </button>
+          </div>
+
+          <!-- Column 2: One-Click LinkedIn -->
+          <div>
+            <div class="font-mono text-label-sm text-dark-tertiary mb-gutter-sm">(LinkedIn)</div>
+            <a href="https://www.linkedin.com/in/nadiah-husna-hasim-5295b32b4/" target="_blank" rel="noopener noreferrer" class="block font-title text-title-md text-light-inverse-on-surface hover:text-dark-tertiary transition-colors duration-state-change mb-gutter-xs">
+              /in/nadiah-husna-hasim
+            </a>
+            <a href="https://www.linkedin.com/in/nadiah-husna-hasim-5295b32b4/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-label-sm text-dark-secondary hover:underline">
+              <span>Open profile →</span>
+            </a>
+          </div>
+
+          <!-- Column 3: One-Click GitHub -->
+          <div>
+            <div class="font-mono text-label-sm text-dark-tertiary mb-gutter-sm">(GitHub)</div>
+            <a href="https://github.com/nxdhusna" target="_blank" rel="noopener noreferrer" class="block font-title text-title-md text-light-inverse-on-surface hover:text-dark-tertiary transition-colors duration-state-change mb-gutter-xs">
+              @nxdhusna
+            </a>
+            <a href="https://github.com/nxdhusna" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-label-sm text-dark-primary hover:underline">
+              <span>Inspect repos →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-mono text-label-sm text-dark-on-surface-variant">
+            NADIAH. · NADIAH HUSNA HASIM · 15 MAR – 27 AUG 2027 INTERNSHIP
+          </span>
+          <div class="flex items-center gap-gutter-lg">
+            <span id="copy-toast" class="font-mono text-label-sm text-dark-secondary hidden">Copied nadiahhusnahasim@gmail.com</span>
+            <a href="#" class="font-mono text-label-sm text-light-inverse-on-surface hover:text-dark-tertiary">(Top)</a>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom Pixel Color Stripe -->
+      <div class="h-3 w-full pixel-stripe" aria-hidden="true"></div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const items = document.querySelectorAll('.archive-item');
+      const cards = document.querySelectorAll('.archive-card');
+      const filterTabs = document.querySelectorAll('.archive-tab');
+      const indexBtn = document.getElementById('view-index-btn');
+      const cardsBtn = document.getElementById('view-cards-btn');
+      const indexView = document.getElementById('archive-index-view');
+      const cardsView = document.getElementById('archive-cards-view');
+
+      const inspTitle = document.getElementById('insp-title');
+      const inspRole = document.getElementById('insp-role');
+      const inspSummary = document.getElementById('insp-summary');
+      const inspMetrics = document.getElementById('insp-metrics');
+      const inspCmd = document.getElementById('insp-cmd');
+      const inspOut = document.getElementById('insp-out');
+      const runBenchBtn = document.getElementById('run-bench-btn');
+
+      items.forEach(item => {
+        item.addEventListener('click', () => {
+          items.forEach(i => {
+            i.classList.remove('is-selected', 'bg-light-tertiary-container', 'text-light-on-tertiary-container');
+            i.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          item.classList.add('is-selected', 'bg-light-tertiary-container', 'text-light-on-tertiary-container');
+          item.classList.remove('bg-light-surface', 'text-light-on-surface');
+
+          inspTitle.textContent = item.getAttribute('data-name');
+          inspRole.textContent = item.getAttribute('data-role');
+          inspSummary.textContent = item.getAttribute('data-summary');
+          inspMetrics.textContent = item.getAttribute('data-metrics');
+          inspCmd.textContent = item.getAttribute('data-cmd');
+          inspOut.textContent = item.getAttribute('data-out');
+        });
+      });
+
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-track-filter');
+          filterTabs.forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-light-inverse-surface', active);
+            t.classList.toggle('text-light-inverse-on-surface', active);
+            t.classList.toggle('bg-light-surface', !active);
+            t.classList.toggle('text-light-on-surface', !active);
+          });
+
+          items.forEach(item => {
+            const match = filter === 'all' || item.getAttribute('data-track') === filter;
+            item.classList.toggle('hidden', !match);
+          });
+          cards.forEach(card => {
+            const match = filter === 'all' || card.getAttribute('data-track') === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      indexBtn.addEventListener('click', () => {
+        indexView.classList.remove('hidden');
+        cardsView.classList.add('hidden');
+        indexBtn.classList.add('bg-light-inverse-surface', 'text-light-inverse-on-surface');
+        indexBtn.classList.remove('bg-light-surface', 'text-light-on-surface');
+        cardsBtn.classList.remove('bg-light-inverse-surface', 'text-light-inverse-on-surface');
+        cardsBtn.classList.add('bg-light-surface', 'text-light-on-surface');
+      });
+
+      cardsBtn.addEventListener('click', () => {
+        cardsView.classList.remove('hidden');
+        indexView.classList.add('hidden');
+        cardsBtn.classList.add('bg-light-inverse-surface', 'text-light-inverse-on-surface');
+        cardsBtn.classList.remove('bg-light-surface', 'text-light-on-surface');
+        indexBtn.classList.remove('bg-light-inverse-surface', 'text-light-inverse-on-surface');
+        indexBtn.classList.add('bg-light-surface', 'text-light-on-surface');
+      });
+
+      runBenchBtn.addEventListener('click', () => {
+        const original = inspOut.textContent;
+        inspOut.textContent = 'Checking build status...';
+        setTimeout(() => {
+          inspOut.textContent = original;
+        }, 500);
+      });
+
+      const contactBtn = document.getElementById('contact-cta');
+      const footerCopyBtn = document.getElementById('footer-copy-email');
+      const copyToast = document.getElementById('copy-toast');
+
+      contactBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('nadiahhusnahasim@gmail.com').catch(() => {});
+        }
+        const label = contactBtn.querySelector('span');
+        label.textContent = 'Email Copied!';
+        if (copyToast) copyToast.classList.remove('hidden');
+        setTimeout(() => {
+          label.textContent = 'Copy Email';
+          if (copyToast) copyToast.classList.add('hidden');
+        }, 2000);
+      });
+
+      if (footerCopyBtn) {
+        footerCopyBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('nadiahhusnahasim@gmail.com').catch(() => {});
+          }
+          const span = footerCopyBtn.querySelector('span');
+          span.textContent = 'Copied to clipboard!';
+          if (copyToast) copyToast.classList.remove('hidden');
+          setTimeout(() => {
+            span.textContent = 'One-click copy →';
+            if (copyToast) copyToast.classList.add('hidden');
+          }, 2000);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

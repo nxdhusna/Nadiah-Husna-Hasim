@@ -1,0 +1,710 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nadiah. — Case Study: ProveIt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pixel-cobalt': '#1D6CF6',
+        'pixel-mint': '#16A36E',
+        'pixel-magenta': '#D96CB3',
+        'pixel-lavender': '#8B5CF6',
+        'ink-black': '#0A0A0A',
+        'light-primary': '#0054CC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D6CF6',
+        'light-on-primary-container': '#FFFCFF',
+        'light-secondary': '#006C47',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7DF7BA',
+        'light-on-secondary-container': '#00714A',
+        'light-tertiary': '#98367A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D96CB3',
+        'light-on-tertiary-container': '#191B23',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D8D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#ECEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DEE2F4',
+        'light-on-surface-variant': '#424655',
+        'light-outline': '#0A0A0A',
+        'light-outline-variant': '#C2C6D7',
+        'light-inverse-surface': '#191B23',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#B2C5FF',
+        'dark-primary': '#B2C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D6CF6',
+        'dark-on-primary-container': '#FFFCFF',
+        'dark-secondary': '#62DDA2',
+        'dark-on-secondary': '#003823',
+        'dark-secondary-container': '#1AA56F',
+        'dark-on-secondary-container': '#002515',
+        'dark-tertiary': '#FFAEDE',
+        'dark-on-tertiary': '#60004A',
+        'dark-tertiary-container': '#B64F94',
+        'dark-on-tertiary-container': '#FFFCFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#363942',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#424655',
+        'dark-on-surface-variant': '#C2C6D7',
+        'dark-outline': '#8C90A1',
+        'dark-outline-variant': '#424655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#191B23',
+        'dark-inverse-primary': '#0056D1',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'pixel': ['"Silkscreen"', 'sans-serif'],
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'pixel-xl': ['64px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '700' }],
+        'pixel-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'pixel-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .pixel-stripe {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #1D6CF6 0 48px,
+        #16A36E 48px 96px,
+        #D96CB3 96px 144px,
+        #8B5CF6 144px 192px,
+        #191B23 192px 240px
+      );
+    }
+    html.motion-off *,
+    html.motion-off *::before,
+    html.motion-off *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  </style>
+  <script src="retro-fx.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Top App Shell -->
+    <header class="border-b border-light-outline bg-light-surface sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="index.html" class="font-pixel text-pixel-md text-light-on-surface tracking-tight hover:text-light-primary transition-colors duration-state-change">
+          Nadiah.
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="index.html" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            (Home)
+          </a>
+          <a href="projects.html" aria-current="page" class="font-mono text-mono-md text-light-on-surface underline underline-offset-4 decoration-2">
+            (Projects)
+          </a>
+          <a href="resume.html" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            (Resume)
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="motion-toggle" type="button" aria-pressed="true" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface px-gutter-sm py-gutter-xs border border-light-outline-variant rounded-none transition-colors duration-state-change">
+            (Motion: on)
+          </button>
+          <!-- COMPONENT: button-primary -->
+          <button id="contact-cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline px-gutter-lg py-gutter-sm rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:translate-y-px">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Copy Email</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-section">
+      <!-- Contextual Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-lg">
+        <a href="projects.html" class="inline-flex items-center gap-2 font-mono text-mono-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+          <span>Back to Project Archive</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span id="cs-badge" class="bg-light-tertiary text-light-on-tertiary px-gutter-sm py-gutter-xs font-mono text-label-sm">AI &amp; ML · FYP</span>
+          <span id="cs-index" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">CASE STUDY // 01</span>
+        </div>
+      </div>
+
+      <!-- Case Study Title & Real Recognition Strip -->
+      <section class="border-b border-light-outline pb-gutter-xl mb-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+          <div class="lg:col-span-7">
+            <h1 id="cs-title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance mb-gutter-sm">
+              ProveIt
+            </h1>
+            <p id="cs-subtitle" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              Automated Academic Assessment &amp; Viva Coaching Platform — a FastAPI and local ML/NLP rubric-based scoring system built solo for my Final Year Project at UTeM.
+            </p>
+            <div class="mt-gutter-md">
+              <a id="cs-ext-link" href="https://github.com/nxdhusna" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-light-surface text-light-on-surface border border-light-outline px-gutter-md py-gutter-sm rounded-none font-label text-label-lg hover:bg-light-inverse-surface hover:text-light-inverse-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span id="cs-ext-label">GitHub Profile ↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 relative grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-sticker="award" class="hidden sm:inline-flex absolute -top-5 -right-2 z-10" aria-label="Project award pixel sticker"></button>
+            <div class="border border-light-outline bg-light-surface p-gutter-md">
+              <div id="cs-stat-1-val" data-breakable class="inline-block font-pixel text-pixel-md text-light-primary">GOLD</div>
+              <div id="cs-stat-1-label" class="font-mono text-label-sm text-light-on-surface-variant mt-gutter-xs">Hari Inovasi &#39;26</div>
+            </div>
+            <div class="border border-light-outline bg-light-surface p-gutter-md">
+              <div id="cs-stat-2-val" data-breakable class="inline-block font-pixel text-pixel-md text-light-secondary">SOLO</div>
+              <div id="cs-stat-2-label" class="font-mono text-label-sm text-light-on-surface-variant mt-gutter-xs">Developer</div>
+            </div>
+            <div class="border border-light-outline bg-light-surface p-gutter-md">
+              <div id="cs-stat-3-val" data-breakable class="inline-block font-pixel text-pixel-md text-light-tertiary">ICDSM</div>
+              <div id="cs-stat-3-label" class="font-mono text-label-sm text-light-on-surface-variant mt-gutter-xs">2026 Paper</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01: PROBLEM -->
+      <section class="mb-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 border-t-2 border-light-outline pt-gutter-md">
+            <div data-breakable class="inline-block font-pixel text-pixel-xl-mobile md:text-pixel-xl text-light-on-surface tabular-nums mb-gutter-xs">01</div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Problem</h2>
+            <p id="cs-prob-tag" class="font-mono text-label-sm text-light-on-surface-variant mt-gutter-xs">ACADEMIC GRADING &amp; VIVA PREP</p>
+          </div>
+          <div class="lg:col-span-8 border border-light-outline bg-light-surface p-gutter-lg">
+            <p id="cs-prob-body" class="font-body text-body-md text-light-on-surface text-pretty mb-gutter-md">
+              Manual rubric-based grading takes significant lecturer time, while students preparing for oral viva defenses lack immediate rubric-aligned feedback.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <div class="bg-light-surface-container-low border border-light-outline p-gutter-md">
+                <div id="cs-cmp-1-eyebrow" class="font-mono text-label-sm text-light-on-surface-variant mb-gutter-xs">ASSESSMENT GAP</div>
+                <div id="cs-cmp-1-title" class="font-headline text-headline-md text-light-on-surface">Manual Rubric Review</div>
+                <div id="cs-cmp-1-sub" class="font-mono text-label-sm text-light-on-surface-variant">Time-intensive grading cycles</div>
+              </div>
+              <div class="bg-light-tertiary-container border border-light-outline p-gutter-md">
+                <div id="cs-cmp-2-eyebrow" class="font-mono text-label-sm text-light-on-tertiary-container mb-gutter-xs">PROVEIT APPROACH</div>
+                <div id="cs-cmp-2-title" class="font-headline text-headline-md text-light-on-tertiary-container">Local ML/NLP Scoring</div>
+                <div id="cs-cmp-2-sub" class="font-mono text-label-sm text-light-on-tertiary-container">Automated grading + viva coaching</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02: ARCHITECTURE (Cobalt Stage) -->
+      <section class="mb-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-gutter-lg">
+          <div class="lg:col-span-4 border-t-2 border-light-outline pt-gutter-md">
+            <div data-breakable class="inline-block font-pixel text-pixel-xl-mobile md:text-pixel-xl text-light-on-surface tabular-nums mb-gutter-xs">02</div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Architecture</h2>
+            <p id="cs-arch-stack" class="font-mono text-label-sm text-light-on-surface-variant mt-gutter-xs">PYTHON · FASTAPI · NLP · SCIKIT-LEARN · SQLALCHEMY</p>
+          </div>
+          <div class="lg:col-span-8">
+            <p id="cs-arch-intro" class="font-body text-body-md text-light-on-surface-variant text-pretty pt-gutter-md">
+              Built end-to-end as a solo developer using FastAPI for the backend API, local NLP and Scikit-learn models for rubric-aligned evaluation, and SQLAlchemy for structured persistence.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-pixel-cobalt border border-light-outline p-gutter-lg md:p-gutter-xl">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-stretch">
+            <div class="bg-light-surface border border-light-outline p-gutter-md flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-label-sm text-light-primary">STEP 01</span>
+                <h3 id="cs-step-1-title" class="font-title text-title-md text-light-on-surface mt-gutter-xs">FastAPI Backend</h3>
+                <p id="cs-step-1-desc" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Handles submissions, rubrics, and viva coaching endpoints.</p>
+              </div>
+              <span id="cs-step-1-tag" class="font-mono text-label-sm text-light-on-surface-variant mt-gutter-md">Python · FastAPI</span>
+            </div>
+
+            <div class="bg-light-surface border border-light-outline p-gutter-md flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-label-sm text-light-secondary">STEP 02</span>
+                <h3 id="cs-step-2-title" class="font-title text-title-md text-light-on-surface mt-gutter-xs">Local NLP Pipeline</h3>
+                <p id="cs-step-2-desc" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Processes academic responses against rubric criteria.</p>
+              </div>
+              <span id="cs-step-2-tag" class="font-mono text-label-sm text-light-secondary mt-gutter-md">NLP · Local ML</span>
+            </div>
+
+            <div class="bg-light-tertiary-container border border-light-outline p-gutter-md flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-label-sm text-light-on-tertiary-container">STEP 03</span>
+                <h3 id="cs-step-3-title" class="font-title text-title-md text-light-on-tertiary-container mt-gutter-xs">Rubric Scoring</h3>
+                <p id="cs-step-3-desc" class="font-body text-body-md text-light-on-tertiary-container mt-gutter-xs">Evaluates answers and generates viva preparation prompts.</p>
+              </div>
+              <span id="cs-step-3-tag" class="font-mono text-label-sm text-light-on-tertiary-container mt-gutter-md">Scikit-learn</span>
+            </div>
+
+            <div class="bg-pixel-mint border border-light-outline p-gutter-md flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-label-sm text-ink-black">STEP 04</span>
+                <h3 id="cs-step-4-title" class="font-title text-title-md text-ink-black mt-gutter-xs">Data Persistence</h3>
+                <p id="cs-step-4-desc" class="font-body text-body-md text-ink-black mt-gutter-xs">Stores assessment records, scores, and feedback history.</p>
+              </div>
+              <span id="cs-step-4-tag" class="font-mono text-label-sm text-ink-black mt-gutter-md">SQLAlchemy</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03: RECOGNITION & OUTCOMES -->
+      <section class="mb-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 border-t-2 border-light-outline pt-gutter-md">
+            <div data-breakable class="inline-block font-pixel text-pixel-xl-mobile md:text-pixel-xl text-light-on-surface tabular-nums mb-gutter-xs">03</div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Recognition</h2>
+            <p class="font-mono text-label-sm text-light-on-surface-variant mt-gutter-xs">VERIFIED OUTCOMES</p>
+          </div>
+          <div class="lg:col-span-8 border border-light-outline bg-light-surface">
+            <div class="divide-y divide-light-outline">
+              <div class="px-gutter-lg py-gutter-sm bg-light-surface-container-low grid grid-cols-12 gap-gutter-md font-mono text-label-sm text-light-on-surface-variant">
+                <span class="col-span-5">MILESTONE</span>
+                <span class="col-span-4">VENUE / SCOPE</span>
+                <span class="col-span-3 text-right">OUTCOME</span>
+              </div>
+              <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+                <span id="cs-rec-1-milestone" class="col-span-5 font-title text-title-md">National Innovation Award</span>
+                <span id="cs-rec-1-venue" class="col-span-4 font-mono text-mono-md text-light-on-surface-variant">Hari Inovasi Kebangsaan @ Melaka</span>
+                <span id="cs-rec-1-outcome" class="col-span-3 text-right font-mono text-mono-md text-light-secondary">Gold Award (2026)</span>
+              </div>
+              <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+                <span id="cs-rec-2-milestone" class="col-span-5 font-title text-title-md">Academic Research</span>
+                <span id="cs-rec-2-venue" class="col-span-4 font-mono text-mono-md text-light-on-surface-variant">ICDSM-2026</span>
+                <span id="cs-rec-2-outcome" class="col-span-3 text-right font-mono text-mono-md text-light-primary">Paper Submitted</span>
+              </div>
+              <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+                <span id="cs-rec-3-milestone" class="col-span-5 font-title text-title-md">Engineering Ownership</span>
+                <span id="cs-rec-3-venue" class="col-span-4 font-mono text-mono-md text-light-on-surface-variant">UTeM FYP</span>
+                <span id="cs-rec-3-outcome" class="col-span-3 text-right font-mono text-mono-md text-light-on-surface">Solo Developer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contact Me Stage (ONLY GitHub, LinkedIn, Email) -->
+    <footer id="contact" class="bg-light-inverse-surface text-light-inverse-on-surface border-t border-light-outline">
+      <div class="max-w-7xl mx-auto px-page-margin pt-section pb-gutter-xl">
+        <div data-breakable class="inline-block font-pixel text-pixel-xl-mobile md:text-pixel-xl text-dark-tertiary tracking-wider mb-gutter-xl select-none">
+          Nadiah.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xl pb-section border-b border-dark-outline-variant">
+          <div>
+            <div class="font-mono text-label-sm text-dark-tertiary mb-gutter-sm">(Email)</div>
+            <a href="mailto:nadiahhusnahasim@gmail.com" class="block font-title text-title-md text-light-inverse-on-surface hover:text-dark-tertiary mb-gutter-xs">nadiahhusnahasim@gmail.com</a>
+            <span class="font-mono text-label-sm text-dark-primary">One-click email →</span>
+          </div>
+          <div>
+            <div class="font-mono text-label-sm text-dark-tertiary mb-gutter-sm">(LinkedIn)</div>
+            <a href="https://www.linkedin.com/in/nadiah-husna-hasim-5295b32b4/" target="_blank" rel="noopener noreferrer" class="block font-title text-title-md text-light-inverse-on-surface hover:text-dark-tertiary mb-gutter-xs">/in/nadiah-husna-hasim</a>
+            <span class="font-mono text-label-sm text-dark-secondary">Open profile →</span>
+          </div>
+          <div>
+            <div class="font-mono text-label-sm text-dark-tertiary mb-gutter-sm">(GitHub)</div>
+            <a href="https://github.com/nxdhusna" target="_blank" rel="noopener noreferrer" class="block font-title text-title-md text-light-inverse-on-surface hover:text-dark-tertiary mb-gutter-xs">@nxdhusna</a>
+            <span class="font-mono text-label-sm text-dark-primary">Inspect repos →</span>
+          </div>
+        </div>
+        <div class="pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-mono text-label-sm text-dark-on-surface-variant">NADIAH. · NADIAH HUSNA HASIM · 15 MAR – 27 AUG 2027 INTERNSHIP</span>
+          <div class="flex items-center gap-gutter-lg">
+            <span id="copy-toast" class="font-mono text-label-sm text-dark-secondary hidden">Copied nadiahhusnahasim@gmail.com</span>
+            <a href="#" class="font-mono text-label-sm text-light-inverse-on-surface hover:text-dark-tertiary">(Top)</a>
+          </div>
+        </div>
+      </div>
+      <div class="h-3 w-full pixel-stripe" aria-hidden="true"></div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const PROJECTS = {
+        proveit: {
+          indexLabel: 'CASE STUDY // 01',
+          badge: 'AI & ML · FYP',
+          title: 'ProveIt',
+          subtitle: 'Automated Academic Assessment & Viva Coaching Platform — a FastAPI and local ML/NLP rubric-based scoring system built solo for my Final Year Project at UTeM.',
+          extLabel: 'GitHub Profile ↗',
+          extHref: 'https://github.com/nxdhusna',
+          stats: [
+            { val: 'GOLD', label: "Hari Inovasi '26" },
+            { val: 'SOLO', label: 'Developer' },
+            { val: 'ICDSM', label: '2026 Paper' }
+          ],
+          probTag: 'ACADEMIC GRADING & VIVA PREP',
+          probBody: 'Manual rubric-based grading takes significant lecturer time, while students preparing for oral viva defenses lack immediate rubric-aligned feedback.',
+          compare: [
+            { eyebrow: 'ASSESSMENT GAP', title: 'Manual Rubric Review', sub: 'Time-intensive grading cycles' },
+            { eyebrow: 'PROVEIT APPROACH', title: 'Local ML/NLP Scoring', sub: 'Automated grading + viva coaching' }
+          ],
+          archStack: 'PYTHON · FASTAPI · NLP · SCIKIT-LEARN · SQLALCHEMY',
+          archIntro: 'Built end-to-end as a solo developer using FastAPI for the backend API, local NLP and Scikit-learn models for rubric-aligned evaluation, and SQLAlchemy for structured persistence.',
+          steps: [
+            { title: 'FastAPI Backend', desc: 'Handles submissions, rubrics, and viva coaching endpoints.', tag: 'Python · FastAPI' },
+            { title: 'Local NLP Pipeline', desc: 'Processes academic responses against rubric criteria.', tag: 'NLP · Local ML' },
+            { title: 'Rubric Scoring', desc: 'Evaluates answers and generates viva preparation prompts.', tag: 'Scikit-learn' },
+            { title: 'Data Persistence', desc: 'Stores assessment records, scores, and feedback history.', tag: 'SQLAlchemy' }
+          ],
+          recognition: [
+            { milestone: 'National Innovation Award', venue: 'Hari Inovasi Kebangsaan @ Melaka', outcome: 'Gold Award (2026)' },
+            { milestone: 'Academic Research', venue: 'ICDSM-2026', outcome: 'Paper Submitted' },
+            { milestone: 'Engineering Ownership', venue: 'UTeM FYP', outcome: 'Solo Developer' }
+          ]
+        },
+        cosmos10: {
+          indexLabel: 'CASE STUDY // 02',
+          badge: 'WEB DEV · NASA SPACE APPS',
+          title: 'COSMOS 10',
+          subtitle: 'Interactive Lunar Mission Simulator — a zero-dependency browser simulator modeling real lunar engineering trade-offs across budget, payload mass, power, orbit, and data rate.',
+          extLabel: 'GitHub Profile ↗',
+          extHref: 'https://github.com/nxdhusna',
+          stats: [
+            { val: 'BRONZE', label: 'NASA Space Apps' },
+            { val: 'TEAM 04', label: 'Team Lead' },
+            { val: '0 DEPS', label: 'Vanilla ES6' }
+          ],
+          probTag: 'LUNAR MISSION TRADE-OFFS',
+          probBody: 'Explaining multi-variable space mission engineering constraints is difficult with static slides; users need real-time interactive feedback when balancing mission trade-offs.',
+          compare: [
+            { eyebrow: 'LIMITATION', title: 'Static Mission Specs', sub: 'No live multi-variable feedback' },
+            { eyebrow: 'COSMOS 10 APPROACH', title: 'Real-Time Trade-Off Engine', sub: 'Interactive budget, mass & power simulation' }
+          ],
+          archStack: 'JAVASCRIPT (ES6) · HTML5 CANVAS · CSS3 3D · SVG',
+          archIntro: 'Built as a zero-dependency browser simulator using vanilla JavaScript (ES6), HTML5 Canvas, CSS3 3D, and SVG to model coupled lunar engineering constraints in real time.',
+          steps: [
+            { title: 'Constraint Engine', desc: 'Models coupled trade-offs across budget, payload mass, power, and data rate.', tag: 'JavaScript ES6' },
+            { title: 'Orbital Renderer', desc: 'Renders real-time lunar trajectories and mission telemetry.', tag: 'HTML5 Canvas' },
+            { title: '3D Stage & HUD', desc: 'Builds interactive spacecraft views and mission controls.', tag: 'CSS3 3D · SVG' },
+            { title: 'Zero-Dependency Build', desc: 'Runs smoothly in any browser with instant load times.', tag: 'Client-Side Web' }
+          ],
+          recognition: [
+            { milestone: 'Global Hackathon Award', venue: 'NASA Space Apps Challenge 2026', outcome: 'Bronze Award' },
+            { milestone: 'Leadership & Frontend', venue: '4-Member Team', outcome: 'Team Lead & Frontend Dev' },
+            { milestone: 'Interactive Engineering', venue: 'Vanilla ES6 · Canvas · SVG', outcome: 'Zero-Dependency Simulation' }
+          ]
+        },
+        smartcradle: {
+          indexLabel: 'CASE STUDY // 03',
+          badge: 'EDGE AIOT · COMPUTER VISION',
+          title: 'SmartCradle AI',
+          subtitle: 'Edge AIoT Smart Baby Monitor — an on-device Raspberry Pi monitoring system combining CNN audio cry classification, OpenCV vision, and instant Telegram alerts.',
+          extLabel: 'GitHub Profile ↗',
+          extHref: 'https://github.com/nxdhusna',
+          stats: [
+            { val: 'EDGE PI', label: 'Raspberry Pi 3B' },
+            { val: 'CNN+CV', label: 'Dual Inference' },
+            { val: 'ALERTS', label: 'Telegram API' }
+          ],
+          probTag: 'EDGE AIOT MONITORING',
+          probBody: 'Streaming continuous infant audio and video to cloud servers introduces latency and privacy concerns, while parents need immediate, actionable alerts when anomalies occur.',
+          compare: [
+            { eyebrow: 'PRIVACY & LATENCY GAP', title: 'Cloud-Dependent Monitors', sub: 'Continuous external audio/video streaming' },
+            { eyebrow: 'SMARTCRADLE APPROACH', title: 'On-Device Edge AIoT', sub: 'Local Raspberry Pi inference + Telegram alerts' }
+          ],
+          archStack: 'PYTHON · RASPBERRY PI · MOBILENETV2 · OPENCV · TELEGRAM API',
+          archIntro: 'Runs dual audio and computer vision inference directly on Raspberry Pi edge hardware using MobileNetV2 and OpenCV, pushing real-time alerts via the Telegram API.',
+          steps: [
+            { title: 'Cry Classification', desc: 'Detects and classifies infant cry patterns locally on edge hardware.', tag: 'MobileNetV2 CNN' },
+            { title: 'Visual Monitoring', desc: 'Tracks cradle activity and visual cues in real time.', tag: 'OpenCV · Python' },
+            { title: 'Edge Execution', desc: 'Runs low-latency inference directly on Raspberry Pi.', tag: 'Raspberry Pi' },
+            { title: 'Parent Alerts', desc: 'Dispatches instant notifications and assistant guidance.', tag: 'Telegram API' }
+          ],
+          recognition: [
+            { milestone: 'University Exhibition', venue: 'UTeM Workshop 2 Showcase', outcome: 'Exhibited (Jan 2026)' },
+            { milestone: 'AI Development Role', venue: 'Edge AIoT System', outcome: 'Lead AI Developer' },
+            { milestone: 'Edge Architecture', venue: 'Raspberry Pi On-Device AI', outcome: 'Privacy-First Inference' }
+          ]
+        },
+        web26: {
+          indexLabel: 'CASE STUDY // 04',
+          badge: 'WEB DEV · HACKATHON',
+          title: "WEB '26 Cultural Web App",
+          subtitle: "Interactive Malaysian Heritage Web Experience — a responsive frontend web app featuring three playable cultural mini-games built for the BPN UK & Eire WEB '26 Virtual Hackathon.",
+          extLabel: 'Live Demo ↗',
+          extHref: 'https://rantau-uk.up.railway.app/',
+          stats: [
+            { val: '3 GAMES', label: 'Playable Mini-Games' },
+            { val: 'FRONTEND', label: 'Zero-Backend' },
+            { val: 'LIVE', label: 'Deployed App' }
+          ],
+          probTag: 'INTERACTIVE HERITAGE EXPERIENCE',
+          probBody: 'Digital cultural showcases often rely on passive text and static galleries instead of hands-on interactive experiences that engage younger audiences.',
+          compare: [
+            { eyebrow: 'ENGAGEMENT GAP', title: 'Static Cultural Pages', sub: 'Passive text and static image galleries' },
+            { eyebrow: "WEB '26 APPROACH", title: 'Playable Heritage Studio', sub: 'Three hands-on cultural mini-games' }
+          ],
+          archStack: 'HTML5 · CSS3 · JAVASCRIPT · RAILWAY',
+          archIntro: 'Architected as a lightweight zero-backend frontend web application combining three playable Malaysian cultural mini-games and deployed live on Railway.',
+          steps: [
+            { title: 'Mini Congkak', desc: 'Interactive traditional Mancala-style board logic and turn validation.', tag: 'JavaScript' },
+            { title: 'Batik & Wau Studio', desc: 'Interactive visual canvas for traditional Malaysian motifs and kite craft.', tag: 'HTML5 · CSS3' },
+            { title: 'Jalan Makan Match', desc: 'Fast-paced Malaysian food order-matching mini-game.', tag: 'DOM · Game State' },
+            { title: 'Responsive Deployment', desc: 'Built as a lightweight frontend-only app deployed live.', tag: 'Railway' }
+          ],
+          recognition: [
+            { milestone: 'Virtual Hackathon', venue: "BPN UK & Eire WEB '26", outcome: 'Submitted (Dec 2026)' },
+            { milestone: 'Development Role', venue: 'Full-Stack / Frontend Build', outcome: 'Solo Developer' },
+            { milestone: 'Live Deployment', venue: 'Railway Hosting', outcome: 'Live Public Web App' }
+          ]
+        },
+        hajj: {
+          indexLabel: 'CASE STUDY // 05',
+          badge: 'VR / XR · MYIPO COPYRIGHT',
+          title: 'HAJJ SIMULATOUR',
+          subtitle: 'Immersive 3D VR Educational Experience — an interactive Unity3D simulation guiding students through Hajj pilgrimage rituals, built for SMK Bandar Rinching.',
+          extLabel: 'GitHub Profile ↗',
+          extHref: 'https://github.com/nxdhusna',
+          stats: [
+            { val: 'MYIPO', label: 'Registered IP' },
+            { val: 'SILVER', label: 'IEIE 2024 Award' },
+            { val: 'UNITY3D', label: 'C# VR App' }
+          ],
+          probTag: 'IMMERSIVE RITUAL LEARNING',
+          probBody: 'Learning complex step-by-step pilgrimage rituals from textbooks alone lacks spatial context, making practical preparation harder for students.',
+          compare: [
+            { eyebrow: 'LEARNING GAP', title: '2D Textbook Diagrams', sub: 'Lacks spatial & practical context' },
+            { eyebrow: 'SIMULATOUR APPROACH', title: 'Interactive 3D Walkthrough', sub: 'Guided step-by-step VR simulation' }
+          ],
+          archStack: 'UNITY3D · C# · AGILE SDLC',
+          archIntro: 'Built in Unity3D and C# through Agile SDLC iterations, validated directly with students and educators at SMK Bandar Rinching, and registered for MyIPO copyright protection.',
+          steps: [
+            { title: '3D Ritual Environments', desc: 'Recreates key pilgrimage landmarks and spatial sequence.', tag: 'Unity3D' },
+            { title: 'Guided Interaction', desc: 'Scripts step-by-step ritual prompts and user navigation.', tag: 'C# Scripting' },
+            { title: 'User Validation', desc: 'Tested with students and educators at SMK Bandar Rinching.', tag: 'Agile SDLC' },
+            { title: 'IP Registration', desc: 'Documented and registered for official intellectual property protection.', tag: 'MyIPO Copyright' }
+          ],
+          recognition: [
+            { milestone: 'Intellectual Property', venue: 'MyIPO Registration', outcome: 'Official Copyright' },
+            { milestone: 'Innovation Award', venue: 'International Education Innovation Expo', outcome: 'Silver Award (2024)' },
+            { milestone: 'Project Ownership', venue: 'SMK Bandar Rinching VR App', outcome: 'Project Leader & Co-Dev' }
+          ]
+        },
+        smk: {
+          indexLabel: 'EXPERIENCE // 06',
+          badge: 'MIS & IT · 6-MONTH INTERNSHIP',
+          title: 'SMK Electronics Malaysia',
+          subtitle: 'IT Support Intern (MIS Department) — 6 months of hands-on enterprise IT operations, hardware diagnostics, and network support at a Japanese multinational manufacturer.',
+          extLabel: 'GitHub Profile ↗',
+          extHref: 'https://github.com/nxdhusna',
+          stats: [
+            { val: '6 MOS', label: "Aug '23 – Jan '24" },
+            { val: 'MNC', label: 'MIS Department' },
+            { val: 'END-TO-END', label: 'IT Operations' }
+          ],
+          probTag: 'ENTERPRISE MIS OPERATIONS',
+          probBody: 'Maintaining uninterrupted factory and office operations in a multinational manufacturing environment requires fast hardware diagnostics, reliable network uptime, and structured IT support.',
+          compare: [
+            { eyebrow: 'OPERATIONAL CHALLENGE', title: 'Production Downtime Risk', sub: 'Hardware & connectivity disruptions' },
+            { eyebrow: 'MIS APPROACH', title: 'Proactive MIS Support', sub: 'Rapid diagnostics & structured IT ops' }
+          ],
+          archStack: 'HARDWARE DIAGNOSTICS · NETWORKING · SOFTWARE DEPLOYMENT · IT OPS',
+          archIntro: 'Supported day-to-day enterprise IT operations across factory and office departments—covering workstation diagnostics, network troubleshooting, software rollouts, and asset control.',
+          steps: [
+            { title: 'Hardware & Endpoints', desc: 'Diagnosed, repaired, and provisioned workstations across departments.', tag: 'Hardware Support' },
+            { title: 'Network & Connectivity', desc: 'Troubleshot LAN, workstation access, and internal connectivity issues.', tag: 'Network Ops' },
+            { title: 'Software & Email', desc: 'Managed enterprise software rollouts and corporate email configuration.', tag: 'System Admin' },
+            { title: 'Data & Asset Control', desc: 'Maintained structured IT inventory and operational records.', tag: 'MIS Operations' }
+          ],
+          recognition: [
+            { milestone: 'Diploma Industrial Training', venue: 'Aug 2023 – Jan 2024', outcome: '6-Month Completion' },
+            { milestone: 'Host Organization', venue: 'Japanese MNC Manufacturer', outcome: 'SMK Electronics (Malaysia)' },
+            { milestone: 'Enterprise Foundation', venue: 'MIS Department', outcome: 'Enterprise MNC IT Ops' }
+          ]
+        }
+      };
+
+      function setText(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const rawSlug = (params.get('project') || 'proveit').toLowerCase().trim();
+      const project = Object.prototype.hasOwnProperty.call(PROJECTS, rawSlug) ? PROJECTS[rawSlug] : PROJECTS.proveit;
+
+      document.title = 'Nadiah. — Case Study: ' + project.title;
+      setText('cs-badge', project.badge);
+      setText('cs-index', project.indexLabel);
+      setText('cs-title', project.title);
+      setText('cs-subtitle', project.subtitle);
+
+      const extLink = document.getElementById('cs-ext-link');
+      const extLabel = document.getElementById('cs-ext-label');
+      if (extLink) extLink.setAttribute('href', project.extHref);
+      if (extLabel) extLabel.textContent = project.extLabel;
+
+      project.stats.forEach((stat, idx) => {
+        setText('cs-stat-' + (idx + 1) + '-val', stat.val);
+        setText('cs-stat-' + (idx + 1) + '-label', stat.label);
+      });
+
+      setText('cs-prob-tag', project.probTag);
+      setText('cs-prob-body', project.probBody);
+      setText('cs-cmp-1-eyebrow', project.compare[0].eyebrow);
+      setText('cs-cmp-1-title', project.compare[0].title);
+      setText('cs-cmp-1-sub', project.compare[0].sub);
+      setText('cs-cmp-2-eyebrow', project.compare[1].eyebrow);
+      setText('cs-cmp-2-title', project.compare[1].title);
+      setText('cs-cmp-2-sub', project.compare[1].sub);
+
+      setText('cs-arch-stack', project.archStack);
+      setText('cs-arch-intro', project.archIntro);
+      project.steps.forEach((step, idx) => {
+        setText('cs-step-' + (idx + 1) + '-title', step.title);
+        setText('cs-step-' + (idx + 1) + '-desc', step.desc);
+        setText('cs-step-' + (idx + 1) + '-tag', step.tag);
+      });
+
+      project.recognition.forEach((row, idx) => {
+        setText('cs-rec-' + (idx + 1) + '-milestone', row.milestone);
+        setText('cs-rec-' + (idx + 1) + '-venue', row.venue);
+        setText('cs-rec-' + (idx + 1) + '-outcome', row.outcome);
+      });
+
+      const EMAIL = 'nadiahhusnahasim@gmail.com';
+      const contactBtn = document.getElementById('contact-cta');
+      const copyToast = document.getElementById('copy-toast');
+
+      let toastTimer = null;
+      let headerBtnTimer = null;
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.style.pointerEvents = 'none';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+        } catch (_) {}
+        document.body.removeChild(textarea);
+      }
+
+      function copyEmailToClipboard() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(EMAIL).catch(() => fallbackCopy(EMAIL));
+        }
+        fallbackCopy(EMAIL);
+        return Promise.resolve();
+      }
+
+      if (contactBtn) {
+        contactBtn.addEventListener('click', () => {
+          copyEmailToClipboard();
+          const label = contactBtn.querySelector('span');
+          if (label) label.textContent = 'Email Copied!';
+          if (copyToast) {
+            copyToast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+              copyToast.classList.add('hidden');
+            }, 2000);
+          }
+          clearTimeout(headerBtnTimer);
+          headerBtnTimer = setTimeout(() => {
+            if (label) label.textContent = 'Copy Email';
+          }, 2000);
+        });
+      }
+    })();
+  </script>
+
+</body></html>
