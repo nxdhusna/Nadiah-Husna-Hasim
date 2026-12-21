@@ -24,6 +24,11 @@ app.use(
   express.static(__dirname, {
     dotfiles: 'ignore',
     index: 'index.html',
+    etag: false,
+    lastModified: false,
+    setHeaders: (res) => {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    },
   })
 );
 

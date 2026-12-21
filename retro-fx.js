@@ -291,6 +291,88 @@
       html:not([data-motion="off"]) .retro-sticker-hop {
         animation: retro-sticker-hop 180ms steps(2, end) 1 !important;
       }
+
+      /* 10. Footer Ledge 3-Kitten Pixel Squad */
+      footer#contact {
+        position: relative;
+      }
+      .retro-kitten-ledge {
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        right: 0;
+        height: 40px;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 20;
+      }
+      .retro-kitten {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: transparent;
+        line-height: 0;
+        pointer-events: auto;
+        cursor: pointer;
+        user-select: none;
+        transform-origin: center bottom;
+        will-change: transform;
+      }
+      .retro-kitten:focus-visible {
+        outline: 2px solid #1D6CF6;
+        outline-offset: 2px;
+      }
+      .retro-kitten-body {
+        display: block;
+        width: 34px;
+        height: 34px;
+      }
+      .retro-kitten-body svg {
+        display: block;
+        width: 34px;
+        height: 34px;
+        image-rendering: pixelated;
+        shape-rendering: crispEdges;
+      }
+      @keyframes retro-kitten-hop {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+        100% { transform: translateY(0); }
+      }
+      html:not([data-motion="off"]) .retro-kitten-hop {
+        animation: retro-kitten-hop 180ms steps(2, end) 1;
+      }
+
+      /* 11. Crisp 8-Bit Native SVG Pixel Cursors (fine pointers only) */
+      @media (pointer: fine) {
+        body {
+          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='2' height='20' fill='%230A0A0A'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='6' y='6' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='8' y='8' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='12' y='12' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='14' y='14' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='4' y='6' width='2' height='14' fill='%23FFFFFF'/%3E%3Crect x='6' y='8' width='2' height='10' fill='%23FFFFFF'/%3E%3Crect x='8' y='10' width='2' height='6' fill='%23FFFFFF'/%3E%3Crect x='10' y='12' width='2' height='4' fill='%23FFFFFF'/%3E%3Crect x='12' y='14' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='8' y='16' width='8' height='2' fill='%230A0A0A'/%3E%3Crect x='6' y='18' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='4' y='20' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='8' y='18' width='2' height='2' fill='%231D6CF6'/%3E%3Crect x='10' y='18' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='8' y='20' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='10' y='20' width='2' height='2' fill='%231D6CF6'/%3E%3Crect x='12' y='20' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='10' y='22' width='4' height='2' fill='%230A0A0A'/%3E%3C/svg%3E") 2 2, auto;
+        }
+        a,
+        button,
+        [role="tab"],
+        summary,
+        [onclick],
+        .retro-sticker,
+        .pixel-sticker,
+        .retro-kitten,
+        .retro-score-hud {
+          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Crect x='6' y='2' width='4' height='2' fill='%230A0A0A'/%3E%3Crect x='4' y='4' width='2' height='8' fill='%230A0A0A'/%3E%3Crect x='6' y='4' width='4' height='8' fill='%23FFFFFF'/%3E%3Crect x='10' y='4' width='2' height='4' fill='%230A0A0A'/%3E%3Crect x='10' y='8' width='8' height='2' fill='%230A0A0A'/%3E%3Crect x='2' y='10' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='12' y='10' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='14' y='10' width='2' height='2' fill='%23FFFFFF'/%3E%3Crect x='16' y='10' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='18' y='10' width='2' height='6' fill='%230A0A0A'/%3E%3Crect x='0' y='12' width='2' height='4' fill='%230A0A0A'/%3E%3Crect x='2' y='12' width='16' height='4' fill='%23FFFFFF'/%3E%3Crect x='2' y='16' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='4' y='16' width='12' height='2' fill='%23FFFFFF'/%3E%3Crect x='16' y='16' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='4' y='18' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='6' y='18' width='8' height='2' fill='%2316A36E'/%3E%3Crect x='14' y='18' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='4' y='20' width='12' height='2' fill='%230A0A0A'/%3E%3C/svg%3E") 6 2, pointer;
+        }
+        [data-breakable] {
+          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Crect x='10' y='1' width='4' height='7' fill='%230A0A0A'/%3E%3Crect x='11' y='2' width='2' height='5' fill='%23D96CB3'/%3E%3Crect x='10' y='16' width='4' height='7' fill='%230A0A0A'/%3E%3Crect x='11' y='17' width='2' height='5' fill='%23D96CB3'/%3E%3Crect x='1' y='10' width='7' height='4' fill='%230A0A0A'/%3E%3Crect x='2' y='11' width='5' height='2' fill='%23D96CB3'/%3E%3Crect x='16' y='10' width='7' height='4' fill='%230A0A0A'/%3E%3Crect x='17' y='11' width='5' height='2' fill='%23D96CB3'/%3E%3Crect x='6' y='6' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='16' y='6' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='6' y='16' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='16' y='16' width='2' height='2' fill='%230A0A0A'/%3E%3Crect x='10' y='10' width='4' height='4' fill='%230A0A0A'/%3E%3Crect x='11' y='11' width='2' height='2' fill='%23D96CB3'/%3E%3C/svg%3E") 12 12, crosshair;
+        }
+        input,
+        textarea,
+        [contenteditable="true"] {
+          cursor: text;
+        }
+      }
     `;
     document.head.appendChild(style);
   }
@@ -393,12 +475,22 @@
     visited[seedIdx] = 1;
     queue[tail++] = seedIdx;
 
+    let faceMinX = w;
+    let faceMaxX = 0;
+    let faceMinY = h;
+    let faceMaxY = 0;
+
     while (head < tail) {
       const idx = queue[head++];
       const cx = idx % w;
       const cy = (idx - cx) / w;
       const o = idx * 4;
       const bVal = data[o + 2];
+
+      if (cx < faceMinX) faceMinX = cx;
+      if (cx > faceMaxX) faceMaxX = cx;
+      if (cy < faceMinY) faceMinY = cy;
+      if (cy > faceMaxY) faceMaxY = cy;
 
       // Replace face pixels with warm arcade yellow #FFD23F (255, 210, 63),
       // scaling brightness only on dark anti-aliased border pixels next to black outlines
@@ -456,8 +548,244 @@
       }
     }
 
+    // Soften & thin eyebrows using resolution-independent component detection
+    softenAvatarEyebrows(data, w, faceMinX, faceMaxX, faceMinY, faceMaxY);
+
     ctx.putImageData(imgData, 0, 0);
     img.src = canvas.toDataURL('image/png');
+  }
+
+  function softenAvatarEyebrows(data, w, faceMinX, faceMaxX, faceMinY, faceMaxY) {
+    if (faceMaxX <= faceMinX || faceMaxY <= faceMinY) return;
+
+    const bw = faceMaxX - faceMinX + 1;
+    const bh = faceMaxY - faceMinY + 1;
+    const labels = new Int32Array(bw * bh);
+    const cQueue = new Int32Array(bw * bh);
+    const rawComps = [];
+    let nextLabel = 1;
+
+    function isDarkPixel(o) {
+      return data[o + 3] > 0 && data[o] < 110 && data[o + 1] < 110 && data[o + 2] < 110;
+    }
+
+    // 4-way connected-component labeling for dark islands inside the yellow face box
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const li = y * bw + x;
+        if (labels[li]) continue;
+        const o = ((faceMinY + y) * w + (faceMinX + x)) * 4;
+        if (!isDarkPixel(o)) continue;
+
+        const id = nextLabel++;
+        let ch = 0;
+        let ct = 0;
+        labels[li] = id;
+        cQueue[ct++] = li;
+
+        let minX = faceMinX + x;
+        let maxX = minX;
+        let minY = faceMinY + y;
+        let maxY = minY;
+        let count = 0;
+        let touchesEdge = false;
+
+        while (ch < ct) {
+          const cur = cQueue[ch++];
+          const lx = cur % bw;
+          const ly = (cur - lx) / bw;
+          const gx = faceMinX + lx;
+          const gy = faceMinY + ly;
+          count += 1;
+
+          if (gx < minX) minX = gx;
+          if (gx > maxX) maxX = gx;
+          if (gy < minY) minY = gy;
+          if (gy > maxY) maxY = gy;
+          if (lx === 0 || lx === bw - 1 || ly === 0 || ly === bh - 1) {
+            touchesEdge = true;
+          }
+
+          if (lx + 1 < bw) {
+            const nli = cur + 1;
+            if (!labels[nli] && isDarkPixel((gy * w + (gx + 1)) * 4)) {
+              labels[nli] = id;
+              cQueue[ct++] = nli;
+            }
+          }
+          if (lx - 1 >= 0) {
+            const nli = cur - 1;
+            if (!labels[nli] && isDarkPixel((gy * w + (gx - 1)) * 4)) {
+              labels[nli] = id;
+              cQueue[ct++] = nli;
+            }
+          }
+          if (ly + 1 < bh) {
+            const nli = cur + bw;
+            if (!labels[nli] && isDarkPixel(((gy + 1) * w + gx) * 4)) {
+              labels[nli] = id;
+              cQueue[ct++] = nli;
+            }
+          }
+          if (ly - 1 >= 0) {
+            const nli = cur - bw;
+            if (!labels[nli] && isDarkPixel(((gy - 1) * w + gx) * 4)) {
+              labels[nli] = id;
+              cQueue[ct++] = nli;
+            }
+          }
+        }
+
+        rawComps.push({ id, ids: [id], count, minX, maxX, minY, maxY, touchesEdge });
+      }
+    }
+
+    const edgeIds = new Set();
+    const minCompPixels = Math.max(4, Math.floor(bw * bh * 0.0002));
+    const interior = [];
+    for (let i = 0; i < rawComps.length; i++) {
+      const c = rawComps[i];
+      if (c.touchesEdge) {
+        edgeIds.add(c.id);
+      } else if (c.count >= minCompPixels) {
+        interior.push(c);
+      }
+    }
+
+    // Merge diagonally touching interior pixel-art pieces (e.g. stepped brow tips & smile corners)
+    const used = new Uint8Array(interior.length);
+    const merged = [];
+    function boxesTouch(a, b) {
+      return a.minX <= b.maxX + 1 && a.maxX + 1 >= b.minX &&
+             a.minY <= b.maxY + 1 && a.maxY + 1 >= b.minY;
+    }
+
+    for (let i = 0; i < interior.length; i++) {
+      if (used[i]) continue;
+      used[i] = 1;
+      const g = {
+        ids: interior[i].ids.slice(),
+        count: interior[i].count,
+        minX: interior[i].minX,
+        maxX: interior[i].maxX,
+        minY: interior[i].minY,
+        maxY: interior[i].maxY
+      };
+      let changed = true;
+      while (changed) {
+        changed = false;
+        for (let j = 0; j < interior.length; j++) {
+          if (used[j]) continue;
+          if (boxesTouch(g, interior[j])) {
+            used[j] = 1;
+            g.count += interior[j].count;
+            if (interior[j].minX < g.minX) g.minX = interior[j].minX;
+            if (interior[j].maxX > g.maxX) g.maxX = interior[j].maxX;
+            if (interior[j].minY < g.minY) g.minY = interior[j].minY;
+            if (interior[j].maxY > g.maxY) g.maxY = interior[j].maxY;
+            for (let k = 0; k < interior[j].ids.length; k++) {
+              g.ids.push(interior[j].ids[k]);
+            }
+            changed = true;
+          }
+        }
+      }
+      g.width = g.maxX - g.minX + 1;
+      g.height = g.maxY - g.minY + 1;
+      g.cx = (g.minX + g.maxX) / 2;
+      g.cy = (g.minY + g.maxY) / 2;
+      merged.push(g);
+    }
+
+    // Safety guard: require all 6 facial features (2 brows, 2 eyes, 1 nose, 1 mouth)
+    if (merged.length < 6) return;
+
+    merged.sort((a, b) => a.cy - b.cy);
+    const brows = merged.slice(0, 2).sort((a, b) => a.cx - b.cx);
+    const eyes = merged.slice(2, 4).sort((a, b) => a.cx - b.cx);
+
+    const midEyeX = (eyes[0].cx + eyes[1].cx) / 2;
+    const lowerComps = merged.slice(4);
+    const nose = lowerComps.find(c => Math.abs(c.cx - midEyeX) <= bw * 0.18) || lowerComps[0];
+    if (!nose) return;
+
+    const pxUnit = Math.max(1, nose.height);
+    const pad = Math.round(pxUnit * 0.25);
+
+    const eyeIds = new Set(eyes[0].ids.concat(eyes[1].ids));
+    const browIds = new Set(brows[0].ids.concat(brows[1].ids));
+    const eyeTopLimit = Math.min(eyes[0].minY, eyes[1].minY) - 1;
+
+    // Erase original heavy eyebrows cleanly without touching eyes or outer hijab boundary
+    for (let i = 0; i < brows.length; i++) {
+      const brow = brows[i];
+      const eMinX = Math.max(faceMinX + 1, brow.minX - pad);
+      const eMaxX = Math.min(faceMaxX - 1, brow.maxX + pad);
+      const eMinY = Math.max(faceMinY + 1, brow.minY - pad);
+      const eMaxY = Math.min(faceMaxY - 1, brow.maxY + pad, eyeTopLimit);
+
+      for (let gy = eMinY; gy <= eMaxY; gy++) {
+        for (let gx = eMinX; gx <= eMaxX; gx++) {
+          const li = (gy - faceMinY) * bw + (gx - faceMinX);
+          const lbl = labels[li];
+          if (edgeIds.has(lbl) || eyeIds.has(lbl)) continue;
+
+          const o = (gy * w + gx) * 4;
+          if (browIds.has(lbl) || data[o] < 235 || data[o + 1] < 190 || data[o + 2] > 95) {
+            data[o] = 255;
+            data[o + 1] = 210;
+            data[o + 2] = 63;
+          }
+        }
+      }
+    }
+
+    // Redraw thinner, softer, relaxed #0A0A0A pixel eyebrows above each eye
+    const browH = Math.max(1, Math.round(pxUnit * 0.78));
+    const tipW = Math.max(1, Math.round(pxUnit * 0.6));
+    const tipDrop = Math.max(1, Math.round(browH * 0.32));
+    const tipH = Math.max(1, Math.round(browH * 0.85));
+
+    function drawBrowRect(rx, ry, rw, rh) {
+      const x0 = Math.max(faceMinX + 1, rx);
+      const x1 = Math.min(faceMaxX - 1, rx + rw - 1);
+      const y0 = Math.max(faceMinY + 1, ry);
+      const y1 = Math.min(faceMaxY - 1, ry + rh - 1, eyeTopLimit);
+      for (let gy = y0; gy <= y1; gy++) {
+        for (let gx = x0; gx <= x1; gx++) {
+          const li = (gy - faceMinY) * bw + (gx - faceMinX);
+          const lbl = labels[li];
+          if (edgeIds.has(lbl) || eyeIds.has(lbl)) continue;
+          const o = (gy * w + gx) * 4;
+          data[o] = 10;
+          data[o + 1] = 10;
+          data[o + 2] = 10;
+        }
+      }
+    }
+
+    for (let i = 0; i < eyes.length; i++) {
+      const eye = eyes[i];
+      const isLeft = i === 0;
+      const totalW = Math.max(eye.width, Math.round(eye.width * 1.55));
+      const mainW = Math.max(1, totalW - tipW);
+      const browY = Math.round(eye.minY - pxUnit * 2.0);
+
+      if (isLeft) {
+        const startX = Math.round(eye.cx - totalW * 0.54);
+        // Subtle outer stepped tip on far LEFT edge only
+        drawBrowRect(startX, browY + tipDrop, tipW, tipH);
+        // Clean flat horizontal bar across inner/middle portion
+        drawBrowRect(startX + tipW, browY, mainW, browH);
+      } else {
+        const endX = Math.round(eye.cx + totalW * 0.54);
+        const startX = endX - totalW + 1;
+        // Clean flat horizontal bar across inner/middle portion
+        drawBrowRect(startX, browY, mainW, browH);
+        // Subtle outer stepped tip on far RIGHT edge only
+        drawBrowRect(startX + mainW, browY + tipDrop, tipW, tipH);
+      }
+    }
   }
 
   function initAvatarRecolor() {
@@ -856,6 +1184,512 @@
   }
 
   // =========================================================================
+  // Upgrade 4: Strolling 3-Kitten Pixel Squad on footer#contact Top Ledge
+  // =========================================================================
+  const KITTEN_GREETINGS = ['meow!', 'purr~', 'mrrp!'];
+  const KITTEN_CONFIGS = [
+    {
+      id: 'black',
+      aria: 'Black pixel kitten',
+      speed: 25,
+      startRatio: 0.14,
+      startDir: 1,
+      startState: 'walk',
+      greetingIndex: 0,
+      labelColor: '#1D6CF6',
+      colors: {
+        outline: '#0A0A0A',
+        body: '#0A0A0A',
+        belly: '#0A0A0A',
+        innerEar: '#D96CB3',
+        paw: '#0A0A0A',
+        pawShade: '#0A0A0A',
+        eye: '#1D6CF6',
+        blink: '#1D6CF6',
+        nose: '#D96CB3',
+        stripe: null,
+        chest: null
+      }
+    },
+    {
+      id: 'white',
+      aria: 'White pixel kitten',
+      speed: 31,
+      startRatio: 0.50,
+      startDir: -1,
+      startState: 'walk',
+      greetingIndex: 1,
+      labelColor: '#D96CB3',
+      colors: {
+        outline: '#0A0A0A',
+        body: '#FFFFFF',
+        belly: '#FAF8FF',
+        innerEar: '#DEE2F4',
+        paw: '#FAF8FF',
+        pawShade: '#DEE2F4',
+        eye: '#1D6CF6',
+        blink: '#0A0A0A',
+        nose: '#D96CB3',
+        stripe: null,
+        chest: null
+      }
+    },
+    {
+      id: 'orange',
+      aria: 'Orange pixel kitten',
+      speed: 27,
+      startRatio: 0.80,
+      startDir: -1,
+      startState: 'sit',
+      greetingIndex: 2,
+      labelColor: '#FF9F1C',
+      colors: {
+        outline: '#0A0A0A',
+        body: '#FF9F1C',
+        belly: '#FF9F1C',
+        innerEar: '#FFD23F',
+        paw: '#FFD23F',
+        pawShade: '#FFD23F',
+        eye: '#1D6CF6',
+        blink: '#0A0A0A',
+        nose: '#D96CB3',
+        stripe: '#FFD23F',
+        chest: '#FFD23F'
+      }
+    }
+  ];
+
+  function buildKittenRects(c, frame) {
+    const O = c.outline;
+    const B = c.body;
+    const BL = c.belly;
+    const E = c.innerEar;
+    const P = c.paw;
+    const PS = c.pawShade;
+    const EYE = c.eye;
+    const NOSE = c.nose;
+    const rects = [];
+
+    if (frame === 'walkA' || frame === 'walkB') {
+      // Pointy ears & 3/4 right-facing head (x = 8..15, y = 2..9)
+      rects.push(
+        [9, 2, 1, 1, O], [13, 2, 1, 1, O],
+        [8, 3, 1, 1, O], [9, 3, 1, 1, E], [10, 3, 3, 1, O], [13, 3, 1, 1, E], [14, 3, 1, 1, O],
+        [8, 4, 1, 5, O], [14, 4, 1, 1, O], [15, 5, 1, 4, O], [9, 9, 6, 1, O],
+        [9, 4, 5, 1, B],
+        [9, 5, 6, 4, B],
+        [9, 8, 6, 1, BL]
+      );
+      if (c.stripe) {
+        rects.push([11, 4, 1, 1, c.stripe]);
+      }
+      // Bright blue eyes & pink nose
+      rects.push(
+        [10, 6, 1, 2, EYE],
+        [13, 6, 1, 2, EYE],
+        [12, 7, 1, 1, NOSE]
+      );
+
+      // Horizontal body (x = 2..11, y = 8..13)
+      rects.push(
+        [3, 8, 6, 1, O],
+        [2, 9, 1, 4, O],
+        [11, 9, 1, 4, O],
+        [3, 9, 8, 4, B],
+        [4, 11, 6, 1, BL],
+        [4, 12, 6, 1, PS === '#0A0A0A' ? B : PS],
+        [3, 13, 8, 1, O]
+      );
+      if (c.stripe) {
+        rects.push([5, 9, 1, 2, c.stripe], [7, 9, 1, 2, c.stripe]);
+      }
+      if (c.chest) {
+        rects.push([10, 10, 1, 2, c.chest]);
+      }
+
+      if (frame === 'walkA') {
+        // Tail raised by 1px
+        rects.push(
+          [1, 5, 1, 1, O],
+          [0, 6, 1, 2, O], [1, 6, 1, 2, B], [2, 6, 1, 2, O],
+          [1, 8, 1, 2, O], [2, 8, 1, 2, B]
+        );
+        // Stride open paws (flush on y = 15)
+        rects.push(
+          [2, 13, 1, 3, O], [3, 13, 1, 2, B], [3, 15, 1, 1, P], [4, 13, 1, 3, O],
+          [5, 14, 1, 2, PS], [6, 14, 1, 2, O],
+          [8, 14, 1, 2, O], [9, 14, 1, 2, PS],
+          [10, 13, 1, 3, O], [11, 13, 1, 2, B], [11, 15, 1, 1, P], [12, 14, 1, 2, O]
+        );
+      } else {
+        // Tail tip lowered by 1px
+        rects.push(
+          [0, 6, 2, 1, O],
+          [0, 7, 1, 2, O], [1, 7, 1, 2, B], [2, 7, 1, 2, O],
+          [1, 9, 1, 1, O], [2, 9, 1, 1, B]
+        );
+        // Stride closed paws shifted 1px (flush on y = 15)
+        rects.push(
+          [3, 13, 1, 3, O], [4, 13, 1, 2, B], [4, 15, 1, 1, P], [5, 13, 1, 3, O],
+          [6, 14, 1, 2, PS],
+          [7, 14, 1, 2, O], [8, 14, 1, 2, PS],
+          [9, 13, 1, 3, O], [10, 13, 1, 2, B], [10, 15, 1, 1, P], [11, 13, 1, 3, O]
+        );
+      }
+      return rects;
+    }
+
+    // Idle sitting frame ('sit' or 'sitBlink')
+    // Head (x = 5..12, y = 2..8)
+    rects.push(
+      [6, 2, 1, 1, O], [10, 2, 1, 1, O],
+      [5, 3, 1, 1, O], [6, 3, 1, 1, E], [7, 3, 3, 1, O], [10, 3, 1, 1, E], [11, 3, 1, 1, O],
+      [5, 4, 1, 4, O], [11, 4, 1, 1, O], [12, 5, 1, 3, O],
+      [6, 4, 5, 1, B],
+      [6, 5, 6, 3, B],
+      [6, 7, 6, 1, BL]
+    );
+    if (c.stripe) {
+      rects.push([8, 4, 2, 1, c.stripe]);
+    }
+    if (frame === 'sitBlink') {
+      rects.push(
+        [7, 6, 1, 1, c.blink],
+        [10, 6, 1, 1, c.blink],
+        [9, 6, 1, 1, NOSE]
+      );
+    } else {
+      rects.push(
+        [7, 5, 1, 2, EYE],
+        [10, 5, 1, 2, EYE],
+        [9, 6, 1, 1, NOSE]
+      );
+    }
+
+    // Upright sitting body (x = 4..12, y = 8..15, flush on y = 15)
+    rects.push(
+      [5, 8, 1, 1, O], [6, 8, 5, 1, B], [11, 8, 1, 1, O],
+      [4, 9, 1, 6, O], [11, 9, 1, 1, O], [12, 10, 1, 6, O],
+      [5, 9, 6, 1, B],
+      [5, 10, 7, 4, B],
+      [8, 11, 4, 2, BL],
+      [5, 14, 2, 1, B], [7, 14, 1, 2, O],
+      [8, 14, 2, 2, PS], [10, 14, 1, 2, O], [11, 14, 1, 2, P],
+      [5, 15, 2, 1, O]
+    );
+    if (c.stripe) {
+      rects.push([5, 10, 2, 1, c.stripe], [5, 12, 2, 1, c.stripe]);
+    }
+    if (c.chest) {
+      rects.push([9, 9, 2, 2, c.chest]);
+    }
+
+    // Tucked curled tail at back/base (x = 1..4, y = 11..15)
+    rects.push(
+      [2, 11, 2, 1, O],
+      [1, 12, 1, 2, O], [2, 12, 1, 2, B], [3, 12, 1, 1, O],
+      [3, 13, 1, 2, B],
+      [2, 14, 1, 1, O],
+      [2, 15, 3, 1, O]
+    );
+
+    return rects;
+  }
+
+  function buildKittenSvg(colors, frame) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('width', '34');
+    svg.setAttribute('height', '34');
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('aria-hidden', 'true');
+
+    buildKittenRects(colors, frame).forEach(([x, y, w, h, fill]) => {
+      const r = document.createElementNS(SVG_NS, 'rect');
+      r.setAttribute('x', String(x));
+      r.setAttribute('y', String(y));
+      r.setAttribute('width', String(w));
+      r.setAttribute('height', String(h));
+      r.setAttribute('fill', fill);
+      svg.appendChild(r);
+    });
+    return svg;
+  }
+
+  let kittenLedge = null;
+  let kittens = [];
+  let kittenRafId = null;
+  let kittenLastTick = 0;
+
+  function getKittenBounds() {
+    const width = kittenLedge ? kittenLedge.clientWidth : window.innerWidth;
+    const minX = 8;
+    const maxX = Math.max(minX, width - 42);
+    return { minX, maxX };
+  }
+
+  function applyKittenTransform(k) {
+    k.el.style.transform = `translateX(${Math.round(k.x)}px) scaleX(${k.dir})`;
+  }
+
+  function setKittenFrame(k, frameName) {
+    if (k.currentFrame === frameName) return;
+    k.currentFrame = frameName;
+    k.body.replaceChildren(k.frames[frameName]);
+  }
+
+  function layoutKittensIdle() {
+    if (!kittens.length) return;
+    const { minX, maxX } = getKittenBounds();
+    const startX = Math.min(24, maxX);
+    const gap = maxX - startX >= 84 ? 42 : Math.max(36, Math.floor((maxX - startX) / 2));
+    kittens.forEach((k, idx) => {
+      k.x = Math.min(maxX, Math.max(minX, startX + idx * gap));
+      k.dir = 1;
+      k.state = 'sit';
+      k.blinking = false;
+      setKittenFrame(k, 'sit');
+      applyKittenTransform(k);
+    });
+  }
+
+  function stopKittenPatrol() {
+    if (kittenRafId !== null) {
+      cancelAnimationFrame(kittenRafId);
+      kittenRafId = null;
+    }
+    kittenLastTick = 0;
+  }
+
+  function tickKittens(now) {
+    if (!motionOn || !kittens.length || !kittenLedge || !kittenLedge.isConnected) {
+      stopKittenPatrol();
+      return;
+    }
+
+    if (!kittenLastTick) kittenLastTick = now;
+    const dtMs = Math.min(now - kittenLastTick, 64);
+    const dt = dtMs / 1000;
+    kittenLastTick = now;
+
+    const { minX, maxX } = getKittenBounds();
+
+    for (let i = 0; i < kittens.length; i++) {
+      const k = kittens[i];
+
+      if (k.hovered) {
+        setKittenFrame(k, 'sit');
+        continue;
+      }
+
+      if (now >= k.stateUntil) {
+        if (k.state === 'walk') {
+          k.state = 'sit';
+          k.stateUntil = now + 2000 + Math.random() * 2000;
+          k.nextBlinkAt = now + 1100 + Math.random() * 1800;
+          k.blinking = false;
+          setKittenFrame(k, 'sit');
+        } else {
+          k.state = 'walk';
+          k.stateUntil = now + 4000 + Math.random() * 5000;
+          if (Math.random() < 0.35) k.dir = -k.dir;
+          k.walkClock = 0;
+          k.walkStep = 0;
+          setKittenFrame(k, 'walkA');
+        }
+      }
+
+      if (k.state === 'walk') {
+        if (maxX > minX) {
+          k.x += k.dir * k.speed * dt;
+          if (k.x <= minX) {
+            k.x = minX;
+            k.dir = 1;
+          } else if (k.x >= maxX) {
+            k.x = maxX;
+            k.dir = -1;
+          }
+          applyKittenTransform(k);
+        }
+
+        k.walkClock += dtMs;
+        if (k.walkClock >= 260) {
+          k.walkClock -= 260;
+          k.walkStep = 1 - k.walkStep;
+          setKittenFrame(k, k.walkStep === 0 ? 'walkA' : 'walkB');
+        }
+      } else {
+        if (k.blinking) {
+          if (now >= k.blinkUntil) {
+            k.blinking = false;
+            k.nextBlinkAt = now + 2400 + Math.random() * 2600;
+            setKittenFrame(k, 'sit');
+          }
+        } else if (now >= k.nextBlinkAt) {
+          k.blinking = true;
+          k.blinkUntil = now + 140;
+          setKittenFrame(k, 'sitBlink');
+        }
+      }
+    }
+
+    kittenRafId = requestAnimationFrame(tickKittens);
+  }
+
+  function syncKittenMotion() {
+    if (!kittens.length) return;
+    if (!motionOn) {
+      stopKittenPatrol();
+      layoutKittensIdle();
+      return;
+    }
+
+    if (kittenRafId === null) {
+      const now = performance.now();
+      const { minX, maxX } = getKittenBounds();
+      kittens.forEach((k, idx) => {
+        k.x = Math.min(maxX, Math.max(minX, k.x));
+        if (k.state === 'sit' && !k.hovered) {
+          k.state = idx === 2 ? 'sit' : 'walk';
+          k.stateUntil = now + (k.state === 'walk' ? 4000 + Math.random() * 4500 : 1800 + Math.random() * 1800);
+        }
+        k.nextBlinkAt = now + 1800 + Math.random() * 2200;
+        k.blinking = false;
+        setKittenFrame(k, k.hovered || k.state === 'sit' ? 'sit' : (k.walkStep === 0 ? 'walkA' : 'walkB'));
+        applyKittenTransform(k);
+      });
+      kittenLastTick = 0;
+      kittenRafId = requestAnimationFrame(tickKittens);
+    }
+  }
+
+  function initFooterKittens() {
+    const footer = document.querySelector('footer#contact');
+    if (!footer || footer.querySelector('.retro-kitten-ledge')) return;
+
+    // Remove any legacy static footer cat sticker so only the 3-kitten squad stands on the ledge
+    footer.querySelectorAll('[data-sticker="cat"]').forEach(el => el.remove());
+
+    const ledge = document.createElement('div');
+    ledge.className = 'retro-kitten-ledge';
+    ledge.setAttribute('aria-label', 'Pixel kittens strolling on footer ledge');
+    footer.appendChild(ledge);
+    kittenLedge = ledge;
+
+    const { minX, maxX } = getKittenBounds();
+    const usable = Math.max(0, maxX - minX);
+    const now = performance.now();
+
+    kittens = KITTEN_CONFIGS.map((cfg) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'retro-kitten';
+      btn.setAttribute('aria-label', cfg.aria);
+      btn.setAttribute('title', cfg.aria);
+
+      const body = document.createElement('span');
+      body.className = 'retro-kitten-body';
+      btn.appendChild(body);
+
+      const frames = {
+        walkA: buildKittenSvg(cfg.colors, 'walkA'),
+        walkB: buildKittenSvg(cfg.colors, 'walkB'),
+        sit: buildKittenSvg(cfg.colors, 'sit'),
+        sitBlink: buildKittenSvg(cfg.colors, 'sitBlink')
+      };
+
+      const startX = Math.min(maxX, Math.max(minX, minX + usable * cfg.startRatio));
+      const k = {
+        id: cfg.id,
+        el: btn,
+        body,
+        frames,
+        currentFrame: '',
+        x: startX,
+        dir: cfg.startDir,
+        speed: cfg.speed,
+        state: cfg.startState,
+        stateUntil: now + (cfg.startState === 'walk' ? 4000 + Math.random() * 5000 : 2000 + Math.random() * 2000),
+        walkClock: Math.random() * 220,
+        walkStep: 0,
+        hovered: false,
+        blinking: false,
+        blinkUntil: 0,
+        nextBlinkAt: now + 2000 + Math.random() * 2400,
+        greetingIdx: cfg.greetingIndex,
+        labelColor: cfg.labelColor,
+        hopTimer: null
+      };
+
+      setKittenFrame(k, k.state === 'walk' ? 'walkA' : 'sit');
+      applyKittenTransform(k);
+
+      btn.addEventListener('mouseenter', () => {
+        k.hovered = true;
+        k.blinking = false;
+        setKittenFrame(k, 'sit');
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        k.hovered = false;
+        if (!motionOn) {
+          setKittenFrame(k, 'sit');
+          return;
+        }
+        k.state = 'walk';
+        k.stateUntil = performance.now() + 4000 + Math.random() * 5000;
+        setKittenFrame(k, k.walkStep === 0 ? 'walkA' : 'walkB');
+      });
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!motionOn) return;
+
+        body.classList.remove('retro-kitten-hop');
+        void body.offsetWidth;
+        body.classList.add('retro-kitten-hop');
+        clearTimeout(k.hopTimer);
+        k.hopTimer = setTimeout(() => {
+          body.classList.remove('retro-kitten-hop');
+        }, 190);
+
+        const rect = btn.getBoundingClientRect();
+        const cx = e.clientX || (rect.left + rect.width / 2);
+        const cy = e.clientY || (rect.top + rect.height / 2);
+        const label = KITTEN_GREETINGS[k.greetingIdx % KITTEN_GREETINGS.length];
+        k.greetingIdx += 1;
+
+        spawnPixelBurst(cx, cy, 6, 130, STICKER_PALETTE);
+        spawnFloatingText(cx, rect.top, label, k.labelColor);
+      });
+
+      ledge.appendChild(btn);
+      return k;
+    });
+
+    window.addEventListener('resize', () => {
+      if (!kittens.length) return;
+      if (!motionOn) {
+        layoutKittensIdle();
+        return;
+      }
+      const bounds = getKittenBounds();
+      kittens.forEach(k => {
+        k.x = Math.min(bounds.maxX, Math.max(bounds.minX, k.x));
+        applyKittenTransform(k);
+      });
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        kittenLastTick = 0;
+      }
+    });
+
+    syncKittenMotion();
+  }
+
+  // =========================================================================
   // Lightweight particle + shard RAF engine (auto-idles when empty)
   // =========================================================================
   let fxLayer = null;
@@ -1106,6 +1940,8 @@
         setTerminalImmediate(lastCmdText, lastOutText);
       }
     }
+
+    syncKittenMotion();
   }
 
   function enhanceProjectRows() {
@@ -1236,26 +2072,36 @@
     document.addEventListener('click', (e) => {
       if (!motionOn) return;
       const target = e.target;
-      if (target && target.closest && (
+      if (!target || !target.closest) return;
+
+      // Breakables, inline stickers, strolling kittens, and the score HUD handle their own FX
+      if (
         target.closest('[data-breakable]') ||
         target.closest('[data-sticker]') ||
+        target.closest('.retro-kitten') ||
         target.closest('#retro-score-hud')
-      )) {
+      ) {
         return;
       }
 
-      const avatarBtn = target && target.closest ? target.closest('#avatar-bubble-btn') : null;
+      const avatarBtn = target.closest('#avatar-bubble-btn');
       if (avatarBtn) {
         const rect = avatarBtn.getBoundingClientRect();
         const cx = e.clientX || (rect.left + rect.width / 2);
         const cy = e.clientY || (rect.top + rect.height / 2);
-        spawnPixelBurst(cx, cy, 16, 210);
+        spawnPixelBurst(cx, cy, 6, 155);
         return;
       }
 
-      if (e.clientX === 0 && e.clientY === 0) return;
-      const count = 8 + Math.floor(Math.random() * 3);
-      spawnPixelBurst(e.clientX, e.clientY, count, 145);
+      // Trigger compact 5-6 pixel burst ONLY on interactive/playful targets (no burst on whitespace/text)
+      const interactive = target.closest('button, .role-fit-btn, .pixel-sticker');
+      if (!interactive) return;
+
+      const rect = interactive.getBoundingClientRect();
+      const cx = e.clientX || (rect.left + rect.width / 2);
+      const cy = e.clientY || (rect.top + rect.height / 2);
+      const count = 5 + Math.floor(Math.random() * 2);
+      spawnPixelBurst(cx, cy, count, 135);
     });
   }
 
@@ -1286,6 +2132,7 @@
     enhanceProjectRows();
     enhanceCrtAndGlitch();
     initScoreHud();
+    initFooterKittens();
     initStickers();
     bindBreakablesAndBursts();
 

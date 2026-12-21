@@ -210,9 +210,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </nav>
 
         <div class="flex items-center gap-gutter-sm">
-          <button id="mode-toggle" type="button" aria-pressed="false" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface px-gutter-sm py-gutter-xs border border-light-outline-variant rounded-none transition-colors duration-state-change">
-            (Mode: Pro)
-          </button>
           <button id="motion-toggle" type="button" aria-pressed="true" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface px-gutter-sm py-gutter-xs border border-light-outline-variant rounded-none transition-colors duration-state-change">
             (Motion: on)
           </button>
@@ -234,7 +231,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <!-- COMPONENT: badge-dot -->
               <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Available for internships" class="inline-block w-2.5 h-2.5 bg-pixel-mint rounded-none"></span>
               <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-                15 MAR – 27 AUG 2027 · 24-WEEK INTERNSHIP · UTEM CS (AI)
+                15 MAR – 27 AUG 2027 · 24-WEEK INTERNSHIP · UTeM CS (AI)
               </span>
               <button type="button" data-sticker="star" class="hidden sm:inline-flex ml-gutter-xs" aria-label="Pixel star sticker"></button>
             </div>
@@ -243,7 +240,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </h1>
           </div>
           <div class="lg:col-span-4 flex lg:justify-end">
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-sm">
+            <p class="font-mono text-mono-md text-light-on-surface leading-relaxed bg-light-surface border border-light-outline-variant border-l-2 border-l-light-outline px-gutter-md py-gutter-sm max-w-md text-pretty">
               I&#39;m Nadiah Husna Hasim, a final-year CS (AI) student at UTeM. Click any build below to inspect architecture, stack, and awards.
             </p>
           </div>
@@ -270,7 +267,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="retro-marquee border-y border-light-outline -mt-px bg-light-inverse-surface text-light-inverse-on-surface mb-gutter-xl" aria-label="Verified highlights ticker">
         <div class="retro-marquee-track py-gutter-sm font-pixel text-label-sm tracking-wider">
           <div class="flex items-center shrink-0">
-            <span class="px-gutter-md">UTEM CS (AI) · CGPA 3.64</span>
+            <span class="px-gutter-md">UTeM CS (AI) · CGPA 3.64</span>
             <span class="text-dark-tertiary" aria-hidden="true">★</span>
             <span class="px-gutter-md">GOLD AWARD · HARI INOVASI &#39;26</span>
             <span class="text-dark-secondary" aria-hidden="true">★</span>
@@ -284,7 +281,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="text-dark-primary" aria-hidden="true">★</span>
           </div>
           <div class="flex items-center shrink-0" aria-hidden="true">
-            <span class="px-gutter-md">UTEM CS (AI) · CGPA 3.64</span>
+            <span class="px-gutter-md">UTeM CS (AI) · CGPA 3.64</span>
             <span class="text-dark-tertiary">★</span>
             <span class="px-gutter-md">GOLD AWARD · HARI INOVASI &#39;26</span>
             <span class="text-dark-secondary">★</span>
@@ -434,7 +431,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-pixel-mint border border-light-outline rounded-none overflow-hidden">
                 <!-- Black Top Badge Header -->
                 <div class="bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm flex items-center justify-between">
-                  <span class="font-pixel text-label-sm tracking-wider">UTEM // CS (AI)</span>
+                  <span class="font-pixel text-label-sm tracking-wider">UTeM // CS (AI)</span>
                   <span class="font-mono text-label-sm tabular-nums">CGPA 3.64</span>
                 </div>
 
@@ -755,9 +752,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const selectedMetric = document.getElementById('selected-build-metric');
       const buildsCount = document.getElementById('builds-count');
       const buildsNumeral = document.getElementById('builds-numeral');
-      const modeBtn = document.getElementById('mode-toggle');
-      const statusPillText = document.getElementById('status-pill-text');
-      const coopHeading = document.getElementById('coop-heading');
       const contactBtn = document.getElementById('contact-cta');
       const footerCopyBtn = document.getElementById('footer-copy-email');
       const copyToast = document.getElementById('copy-toast');
@@ -772,7 +766,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const speechBar = document.getElementById('avatar-speech-bar');
       const speechText = document.getElementById('avatar-speech-text');
 
-      let quirkyMode = false;
       let toastTimer = null;
       let headerBtnTimer = null;
       let footerBtnTimer = null;
@@ -905,43 +898,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      const proStatuses = [
+      const avatarStatuses = [
         '> Building ProveIt (NLP)',
         '> Open Mar–Aug 2027 (24 wks)',
         '> UTeM CS (AI) · 3.64 CGPA',
         '> Reading & scrapbooking'
       ];
-      const quirkyStatuses = [
-        '> Training NLP & drinking kopi',
-        '> Quest: Mar–Aug 2027 Intern',
-        '> Lv.22 AI Mage · 3.64 CGPA',
-        '> AFK: books, music & crafts'
-      ];
       let avatarIdx = 0;
 
-      function currentStatuses() {
-        return quirkyMode ? quirkyStatuses : proStatuses;
-      }
-
       function cycleAvatarStatus() {
-        const list = currentStatuses();
-        avatarIdx = (avatarIdx + 1) % list.length;
-        if (speechText) speechText.textContent = list[avatarIdx];
+        avatarIdx = (avatarIdx + 1) % avatarStatuses.length;
+        if (speechText) speechText.textContent = avatarStatuses[avatarIdx];
       }
 
       if (avatarBtn) avatarBtn.addEventListener('click', cycleAvatarStatus);
       if (speechBar) speechBar.addEventListener('click', cycleAvatarStatus);
-
-      if (modeBtn) {
-        modeBtn.addEventListener('click', () => {
-          quirkyMode = !quirkyMode;
-          modeBtn.textContent = quirkyMode ? '(Mode: Quirky)' : '(Mode: Pro)';
-          modeBtn.setAttribute('aria-pressed', String(quirkyMode));
-          if (statusPillText) statusPillText.textContent = quirkyMode ? 'Ready to Ship →' : 'Open to Work →';
-          if (coopHeading) coopHeading.textContent = quirkyMode ? 'Co-op Party' : 'Party Reviews';
-          if (speechText) speechText.textContent = currentStatuses()[avatarIdx % currentStatuses().length];
-        });
-      }
 
       function copyEmailToClipboard() {
         if (navigator.clipboard && navigator.clipboard.writeText) {
