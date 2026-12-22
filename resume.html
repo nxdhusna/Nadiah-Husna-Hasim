@@ -206,6 +206,69 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       animation-duration: 0ms !important;
       scroll-behavior: auto !important;
     }
+    /* RPG Soft Skills Stat Deck */
+    .stat-row {
+      transition: transform 75ms steps(2, end), box-shadow 75ms steps(2, end), background-color 75ms linear;
+    }
+    .stat-row.is-active {
+      background-color: #FAF8FF;
+      box-shadow: 2px 2px 0 #0A0A0A;
+      transform: translate(-1px, -1px);
+    }
+    .stat-row:active {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+    .stat-star {
+      color: #FFD23F;
+      text-shadow: 1px 1px 0 #0A0A0A, -1px 0 0 #0A0A0A, 0 -1px 0 #0A0A0A, 1px -1px 0 #0A0A0A;
+      opacity: 0;
+    }
+    .stat-row.is-active .stat-star {
+      opacity: 1;
+    }
+    .stat-bar {
+      position: relative;
+      height: 12px;
+      border: 1px solid #0A0A0A;
+      background-color: #ECEDF9;
+      padding: 1px;
+      overflow: hidden;
+    }
+    .stat-bar-segments {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 2px;
+      width: 100%;
+      height: 100%;
+    }
+    .stat-bar-preview span {
+      display: block;
+      height: 100%;
+      background-color: var(--stat-accent);
+      opacity: 0.24;
+    }
+    .stat-bar-fill {
+      position: absolute;
+      inset: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .stat-bar-fill span {
+      display: block;
+      height: 100%;
+      background-color: var(--stat-accent);
+    }
+    .stat-row.is-active .stat-bar-fill {
+      opacity: 1;
+    }
+    @keyframes stat-bar-step-fill {
+      0% { clip-path: inset(0 100% 0 0); }
+      100% { clip-path: inset(0 0 0 0); }
+    }
+    html:not([data-motion="off"]) .stat-row.is-active .stat-bar-fill.is-animating {
+      animation: stat-bar-step-fill 220ms steps(8, end) forwards;
+    }
   </style>
   <script src="retro-fx.js" defer></script>
 </head>
@@ -219,15 +282,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           Nadiah.
         </a>
 
-        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-gutter-lg">
-          <a href="index.html" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
-            (Home)
+        <nav aria-label="Primary navigation" class="inline-flex flex-wrap items-center gap-1 bg-[#F2F3FF] border-2 border-[#0A0A0A] p-1 shadow-[3px_3px_0_#0A0A0A]">
+          <a href="index.html" class="inline-flex items-center text-[#0A0A0A] px-3 py-1.5 border border-transparent font-mono text-xs sm:text-sm font-semibold leading-none hover:bg-[#FFD23F] hover:border-[#0A0A0A] transition-colors duration-75">
+            Home
           </a>
-          <a href="projects.html" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
-            (Projects)
+          <a href="projects.html" class="inline-flex items-center text-[#0A0A0A] px-3 py-1.5 border border-transparent font-mono text-xs sm:text-sm font-semibold leading-none hover:bg-[#FFD23F] hover:border-[#0A0A0A] transition-colors duration-75">
+            Projects
           </a>
-          <a href="resume.html" aria-current="page" class="font-mono text-mono-md text-light-on-surface underline underline-offset-4 decoration-2">
-            (Resume)
+          <a href="resume.html" aria-current="page" class="inline-flex items-center bg-[#1D6CF6] text-white border border-[#0A0A0A] px-3 py-1.5 font-mono text-xs sm:text-sm font-semibold leading-none">
+            <span aria-hidden="true" class="mr-1">▸</span>Resume
           </a>
         </nav>
 
@@ -292,7 +355,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" data-sticker="book" class="hidden sm:inline-flex shrink-0 mt-gutter-xs" aria-label="Pixel book sticker"></button>
               </div>
               <p class="font-mono text-label-sm text-ink-black border-t border-light-outline pt-gutter-sm text-pretty">
-                “You have to die numerous times in order to make a living.” — A.B. Hashim
+                “I have striven not to mock human actions, not to weep at them, nor to hate them, but to understand them.” — Baruch Spinoza, Tractatus Politicus (1677)
               </p>
             </div>
             <div class="h-4 w-full pixel-checker border-t border-light-outline" aria-hidden="true"></div>
@@ -327,36 +390,179 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <!-- Interactive Soft Skills -->
-          <div class="border border-light-outline bg-light-surface">
-            <div class="px-gutter-lg py-gutter-md border-b border-light-outline bg-light-surface-container-low flex items-center justify-between">
+          <!-- Interactive Soft Skills RPG Stat Deck -->
+          <div id="soft-skills-deck" class="border border-light-outline bg-light-surface">
+            <div class="px-gutter-lg py-gutter-md border-b border-light-outline bg-light-surface-container-low flex items-center justify-between gap-2">
               <h3 class="font-headline text-headline-md text-light-on-surface">Soft Skills</h3>
-              <span class="font-mono text-label-sm text-light-on-surface-variant">CLICK TRAIT</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">STAT DECK // 05</span>
             </div>
 
-            <div class="p-gutter-lg flex flex-col gap-gutter-md">
-              <div role="tablist" aria-label="Soft skills" class="flex flex-wrap gap-gutter-xs">
-                <button type="button" role="tab" aria-selected="true" data-skill="Leadership" data-context="GDSC &amp; AI and Cybersecurity Student Association UTeM" data-proof="Led GenAI webinar content &amp; LEGO EV3 youth robotics workshop under GDSC UTeM, plus media &amp; publicity for AI and Cybersecurity Student Association UTeM." class="soft-skill-btn is-active bg-light-tertiary-container text-light-on-tertiary-container border border-light-outline px-gutter-sm py-gutter-xs font-mono text-label-sm transition-colors duration-state-change">
-                  Leadership
+            <div class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+              <div role="tablist" aria-label="Soft skills stat deck" class="flex flex-col gap-2">
+                <!-- 01: Leadership -->
+                <button type="button" role="tab" aria-selected="true" data-index="0" data-accent="#D96CB3" data-skill="Leadership" data-context="GDSC &amp; AI and Cybersecurity Student Association UTeM" data-proof="Led GenAI webinar content &amp; LEGO EV3 youth robotics workshop under GDSC UTeM, plus media &amp; publicity for AI and Cybersecurity Student Association UTeM." style="--stat-accent:#D96CB3;" class="soft-skill-btn stat-row is-active w-full text-left border border-[#0A0A0A] bg-light-surface hover:bg-[#F2F3FF] px-2.5 py-2 flex flex-col gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+                        <rect x="1" y="4" width="2" height="8" fill="#0A0A0A"></rect>
+                        <rect x="13" y="4" width="2" height="8" fill="#0A0A0A"></rect>
+                        <rect x="7" y="3" width="2" height="3" fill="#0A0A0A"></rect>
+                        <rect x="3" y="6" width="10" height="6" fill="#0A0A0A"></rect>
+                        <rect x="2" y="12" width="12" height="2" fill="#0A0A0A"></rect>
+                        <rect x="2" y="5" width="2" height="6" fill="#D96CB3"></rect>
+                        <rect x="12" y="5" width="2" height="6" fill="#D96CB3"></rect>
+                        <rect x="4" y="7" width="8" height="4" fill="#D96CB3"></rect>
+                        <rect x="7" y="4" width="2" height="3" fill="#D96CB3"></rect>
+                        <rect x="7" y="8" width="2" height="2" fill="#FFD23F"></rect>
+                      </svg>
+                      <span class="font-mono text-xs font-semibold text-[#0A0A0A]">Leadership</span>
+                      <span class="stat-star font-pixel text-xs leading-none" aria-hidden="true">★</span>
+                    </span>
+                    <span class="border border-[#0A0A0A] bg-light-surface px-1.5 py-0.5 font-mono text-[10px] leading-none font-semibold text-[#0A0A0A] whitespace-nowrap">2× EXCO</span>
+                  </div>
+                  <div class="stat-bar" aria-hidden="true">
+                    <div class="stat-bar-segments stat-bar-preview">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="stat-bar-segments stat-bar-fill is-animating">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-skill="Teamwork" data-context="HACKATHONS &amp; AGILE" data-proof="Collaborated across NASA Space Apps Challenge (Bronze), BPN WEB &#39;26, and Agile SDLC sprints for HAJJ SIMULATOUR." class="soft-skill-btn bg-light-surface text-light-on-surface border border-light-outline px-gutter-sm py-gutter-xs font-mono text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  Teamwork
+
+                <!-- 02: Teamwork -->
+                <button type="button" role="tab" aria-selected="false" data-index="1" data-accent="#1D6CF6" data-skill="Teamwork" data-context="HACKATHONS &amp; AGILE" data-proof="Collaborated across NASA Space Apps Challenge (Bronze), BPN WEB &#39;26, and Agile SDLC sprints for HAJJ SIMULATOUR." style="--stat-accent:#1D6CF6;" class="soft-skill-btn stat-row w-full text-left border border-[#0A0A0A] bg-light-surface hover:bg-[#F2F3FF] px-2.5 py-2 flex flex-col gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+                        <rect x="1" y="2" width="8" height="8" fill="#0A0A0A"></rect>
+                        <rect x="2" y="3" width="6" height="6" fill="#1D6CF6"></rect>
+                        <rect x="3" y="4" width="2" height="2" fill="#FFFFFF"></rect>
+                        <rect x="7" y="6" width="8" height="8" fill="#0A0A0A"></rect>
+                        <rect x="8" y="7" width="6" height="6" fill="#1D6CF6"></rect>
+                        <rect x="9" y="8" width="2" height="2" fill="#FFD23F"></rect>
+                      </svg>
+                      <span class="font-mono text-xs font-semibold text-[#0A0A0A]">Teamwork</span>
+                      <span class="stat-star font-pixel text-xs leading-none" aria-hidden="true">★</span>
+                    </span>
+                    <span class="border border-[#0A0A0A] bg-light-surface px-1.5 py-0.5 font-mono text-[10px] leading-none font-semibold text-[#0A0A0A] whitespace-nowrap">NASA BRONZE</span>
+                  </div>
+                  <div class="stat-bar" aria-hidden="true">
+                    <div class="stat-bar-segments stat-bar-preview">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="stat-bar-segments stat-bar-fill">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-skill="Fast Learner" data-context="CROSS-DOMAIN" data-proof="Picked up new stacks across AI, XR, and enterprise MIS—from Unity3D &amp; Raspberry Pi to FastAPI and Excel/VBA." class="soft-skill-btn bg-light-surface text-light-on-surface border border-light-outline px-gutter-sm py-gutter-xs font-mono text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  Fast Learner
+
+                <!-- 03: Fast Learner -->
+                <button type="button" role="tab" aria-selected="false" data-index="2" data-accent="#16A36E" data-skill="Fast Learner" data-context="CROSS-DOMAIN" data-proof="Picked up new stacks across AI, XR, and enterprise MIS—from Unity3D &amp; Raspberry Pi to FastAPI and Excel/VBA." style="--stat-accent:#16A36E;" class="soft-skill-btn stat-row w-full text-left border border-[#0A0A0A] bg-light-surface hover:bg-[#F2F3FF] px-2.5 py-2 flex flex-col gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+                        <rect x="7" y="1" width="5" height="2" fill="#0A0A0A"></rect>
+                        <rect x="5" y="3" width="6" height="2" fill="#0A0A0A"></rect>
+                        <rect x="3" y="5" width="9" height="4" fill="#0A0A0A"></rect>
+                        <rect x="6" y="9" width="6" height="2" fill="#0A0A0A"></rect>
+                        <rect x="5" y="11" width="5" height="2" fill="#0A0A0A"></rect>
+                        <rect x="4" y="13" width="4" height="2" fill="#0A0A0A"></rect>
+                        <rect x="8" y="2" width="3" height="2" fill="#16A36E"></rect>
+                        <rect x="6" y="4" width="3" height="2" fill="#16A36E"></rect>
+                        <rect x="4" y="6" width="7" height="2" fill="#16A36E"></rect>
+                        <rect x="7" y="8" width="4" height="2" fill="#16A36E"></rect>
+                        <rect x="6" y="10" width="3" height="2" fill="#16A36E"></rect>
+                        <rect x="5" y="12" width="2" height="2" fill="#16A36E"></rect>
+                      </svg>
+                      <span class="font-mono text-xs font-semibold text-[#0A0A0A]">Fast Learner</span>
+                      <span class="stat-star font-pixel text-xs leading-none" aria-hidden="true">★</span>
+                    </span>
+                    <span class="border border-[#0A0A0A] bg-light-surface px-1.5 py-0.5 font-mono text-[10px] leading-none font-semibold text-[#0A0A0A] whitespace-nowrap">AI · XR · MIS</span>
+                  </div>
+                  <div class="stat-bar" aria-hidden="true">
+                    <div class="stat-bar-segments stat-bar-preview">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="stat-bar-segments stat-bar-fill">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-skill="Communication" data-context="TECH &amp; STAKEHOLDERS" data-proof="Supported factory end-users at SMK Electronics Malaysia and presented research &amp; builds at ICDSM-2026 and Hari Inovasi." class="soft-skill-btn bg-light-surface text-light-on-surface border border-light-outline px-gutter-sm py-gutter-xs font-mono text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  Communication
+
+                <!-- 04: Communication -->
+                <button type="button" role="tab" aria-selected="false" data-index="3" data-accent="#8B5CF6" data-skill="Communication" data-context="TECH &amp; STAKEHOLDERS" data-proof="Supported factory end-users at SMK Electronics Malaysia and presented research &amp; builds at ICDSM-2026 and Hari Inovasi." style="--stat-accent:#8B5CF6;" class="soft-skill-btn stat-row w-full text-left border border-[#0A0A0A] bg-light-surface hover:bg-[#F2F3FF] px-2.5 py-2 flex flex-col gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+                        <rect x="2" y="2" width="12" height="9" fill="#0A0A0A"></rect>
+                        <rect x="4" y="11" width="4" height="2" fill="#0A0A0A"></rect>
+                        <rect x="3" y="13" width="3" height="1" fill="#0A0A0A"></rect>
+                        <rect x="3" y="3" width="10" height="7" fill="#8B5CF6"></rect>
+                        <rect x="5" y="10" width="2" height="2" fill="#8B5CF6"></rect>
+                        <rect x="5" y="6" width="1" height="1" fill="#FFFFFF"></rect>
+                        <rect x="7" y="6" width="2" height="1" fill="#FFFFFF"></rect>
+                        <rect x="10" y="6" width="1" height="1" fill="#FFFFFF"></rect>
+                      </svg>
+                      <span class="font-mono text-xs font-semibold text-[#0A0A0A]">Communication</span>
+                      <span class="stat-star font-pixel text-xs leading-none" aria-hidden="true">★</span>
+                    </span>
+                    <span class="border border-[#0A0A0A] bg-light-surface px-1.5 py-0.5 font-mono text-[10px] leading-none font-semibold text-[#0A0A0A] whitespace-nowrap">ICDSM &#39;26</span>
+                  </div>
+                  <div class="stat-bar" aria-hidden="true">
+                    <div class="stat-bar-segments stat-bar-preview">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="stat-bar-segments stat-bar-fill">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-skill="Problem Solving" data-context="MIS &amp; SOLO BUILDS" data-proof="Diagnosed hardware, network, and software issues during 6-month MIS industrial training and solo-built ProveIt." class="soft-skill-btn bg-light-surface text-light-on-surface border border-light-outline px-gutter-sm py-gutter-xs font-mono text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  Problem Solving
+
+                <!-- 05: Problem Solving -->
+                <button type="button" role="tab" aria-selected="false" data-index="4" data-accent="#FF9F1C" data-skill="Problem Solving" data-context="MIS &amp; SOLO BUILDS" data-proof="Diagnosed hardware, network, and software issues during 6-month MIS industrial training and solo-built ProveIt." style="--stat-accent:#FF9F1C;" class="soft-skill-btn stat-row w-full text-left border border-[#0A0A0A] bg-light-surface hover:bg-[#F2F3FF] px-2.5 py-2 flex flex-col gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+                        <rect x="5" y="1" width="6" height="1" fill="#0A0A0A"></rect>
+                        <rect x="4" y="2" width="8" height="2" fill="#0A0A0A"></rect>
+                        <rect x="3" y="4" width="10" height="5" fill="#0A0A0A"></rect>
+                        <rect x="4" y="9" width="8" height="2" fill="#0A0A0A"></rect>
+                        <rect x="5" y="11" width="6" height="4" fill="#0A0A0A"></rect>
+                        <rect x="5" y="2" width="6" height="2" fill="#FF9F1C"></rect>
+                        <rect x="4" y="4" width="8" height="5" fill="#FF9F1C"></rect>
+                        <rect x="5" y="9" width="6" height="1" fill="#FF9F1C"></rect>
+                        <rect x="6" y="4" width="2" height="3" fill="#FFD23F"></rect>
+                        <rect x="6" y="12" width="4" height="1" fill="#E1E2ED"></rect>
+                        <rect x="6" y="14" width="4" height="1" fill="#9AA0B5"></rect>
+                      </svg>
+                      <span class="font-mono text-xs font-semibold text-[#0A0A0A]">Problem Solving</span>
+                      <span class="stat-star font-pixel text-xs leading-none" aria-hidden="true">★</span>
+                    </span>
+                    <span class="border border-[#0A0A0A] bg-light-surface px-1.5 py-0.5 font-mono text-[10px] leading-none font-semibold text-[#0A0A0A] whitespace-nowrap">GOLD FYP</span>
+                  </div>
+                  <div class="stat-bar" aria-hidden="true">
+                    <div class="stat-bar-segments stat-bar-preview">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="stat-bar-segments stat-bar-fill">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
                 </button>
               </div>
 
-              <!-- Live Trait Proof Box -->
+              <!-- Live Trait Proof Box with Carousel Controls -->
               <div class="border border-light-outline bg-light-inverse-surface text-light-inverse-on-surface p-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
-                  <span id="soft-skill-title" class="font-pixel text-label-sm text-dark-tertiary">LEADERSHIP</span>
+                <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#424655]">
+                  <span id="soft-skill-counter" class="font-mono text-xs text-dark-on-surface-variant tabular-nums">01 / 05</span>
+                  <div class="inline-flex items-center gap-1">
+                    <button id="soft-skill-prev" type="button" aria-label="Previous soft skill" class="inline-flex items-center justify-center w-7 h-6 border border-[#424655] bg-[#11131B] text-white font-mono text-xs hover:bg-[#1D6CF6] hover:border-white transition-colors duration-75">◄</button>
+                    <button id="soft-skill-next" type="button" aria-label="Next soft skill" class="inline-flex items-center justify-center w-7 h-6 border border-[#424655] bg-[#11131B] text-white font-mono text-xs hover:bg-[#1D6CF6] hover:border-white transition-colors duration-75">►</button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-xs">
+                  <span id="soft-skill-title" class="font-pixel text-label-sm" style="color:#D96CB3;">LEADERSHIP</span>
                   <span id="soft-skill-context" class="font-mono text-label-sm text-dark-secondary">GDSC &amp; AI and Cybersecurity Student Association UTeM</span>
                 </div>
                 <p id="soft-skill-proof" class="font-body text-body-md text-light-inverse-on-surface text-pretty">
@@ -856,27 +1062,70 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      const skillBtns = document.querySelectorAll('.soft-skill-btn');
+      const skillDeck = document.getElementById('soft-skills-deck');
+      const skillBtns = Array.from(document.querySelectorAll('.soft-skill-btn'));
       const skillTitle = document.getElementById('soft-skill-title');
       const skillContext = document.getElementById('soft-skill-context');
       const skillProof = document.getElementById('soft-skill-proof');
+      const skillCounter = document.getElementById('soft-skill-counter');
+      const skillPrev = document.getElementById('soft-skill-prev');
+      const skillNext = document.getElementById('soft-skill-next');
+      let currentSkillIdx = 0;
 
-      skillBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          skillBtns.forEach(b => {
-            b.setAttribute('aria-selected', 'false');
-            b.classList.remove('is-active', 'bg-light-tertiary-container', 'text-light-on-tertiary-container');
-            b.classList.add('bg-light-surface', 'text-light-on-surface');
-          });
-          btn.setAttribute('aria-selected', 'true');
-          btn.classList.add('is-active', 'bg-light-tertiary-container', 'text-light-on-tertiary-container');
-          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+      function selectSoftSkill(index, focusRow) {
+        if (!skillBtns.length) return;
+        const total = skillBtns.length;
+        const safeIdx = ((index % total) + total) % total;
+        currentSkillIdx = safeIdx;
+        const motionOff = document.documentElement.getAttribute('data-motion') === 'off';
 
-          if (skillTitle) skillTitle.textContent = btn.getAttribute('data-skill').toUpperCase();
-          if (skillContext) skillContext.textContent = btn.getAttribute('data-context');
-          if (skillProof) skillProof.textContent = btn.getAttribute('data-proof');
+        skillBtns.forEach((b, i) => {
+          const active = i === safeIdx;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('is-active', active);
+          const fill = b.querySelector('.stat-bar-fill');
+          if (fill) {
+            fill.classList.remove('is-animating');
+            if (active && !motionOff) {
+              void fill.offsetWidth;
+              fill.classList.add('is-animating');
+            }
+          }
         });
+
+        const btn = skillBtns[safeIdx];
+        if (skillTitle) {
+          skillTitle.textContent = (btn.getAttribute('data-skill') || '').toUpperCase();
+          skillTitle.style.color = btn.getAttribute('data-accent') || '#FFAEDE';
+        }
+        if (skillContext) skillContext.textContent = btn.getAttribute('data-context') || '';
+        if (skillProof) skillProof.textContent = btn.getAttribute('data-proof') || '';
+        if (skillCounter) {
+          skillCounter.textContent = String(safeIdx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+        }
+        if (focusRow) btn.focus();
+      }
+
+      skillBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectSoftSkill(idx, false));
       });
+      if (skillPrev) {
+        skillPrev.addEventListener('click', () => selectSoftSkill(currentSkillIdx - 1, false));
+      }
+      if (skillNext) {
+        skillNext.addEventListener('click', () => selectSoftSkill(currentSkillIdx + 1, false));
+      }
+      if (skillDeck) {
+        skillDeck.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            selectSoftSkill(currentSkillIdx + 1, e.target && e.target.classList && e.target.classList.contains('soft-skill-btn'));
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            selectSoftSkill(currentSkillIdx - 1, e.target && e.target.classList && e.target.classList.contains('soft-skill-btn'));
+          }
+        });
+      }
 
       const avatarStatuses = [
         '> Building ProveIt (NLP)',
